@@ -1,0 +1,104 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scenes/planet_surface/cave_interior.gd" id="1_cave"]
+
+[node name="CaveInterior" type="Node2D"]
+script = ExtResource("1_cave")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(1.22, 1.22)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="TopPanel" type="PanelContainer" parent="HUD"]
+offset_left = 14.0
+offset_top = 12.0
+offset_right = 520.0
+offset_bottom = 100.0
+
+[node name="Margin" type="MarginContainer" parent="HUD/TopPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 6
+
+[node name="VBox" type="VBoxContainer" parent="HUD/TopPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="InfoLabel" type="Label" parent="HUD/TopPanel/Margin/VBox"]
+layout_mode = 2
+text = "SEISMIC CAVERN"
+
+[node name="CargoSlot" type="HBoxContainer" parent="HUD/TopPanel/Margin/VBox"]
+layout_mode = 2
+
+[node name="MiniMapControl" type="Control" parent="HUD"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -208.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = 172.0
+grow_horizontal = 0
+mouse_filter = 2
+
+[node name="BottomPanel" type="PanelContainer" parent="HUD"]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -330.0
+offset_top = -94.0
+offset_right = 330.0
+offset_bottom = -62.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Margin" type="MarginContainer" parent="HUD/BottomPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 5
+
+[node name="PromptLabel" type="Label" parent="HUD/BottomPanel/Margin"]
+layout_mode = 2
+horizontal_alignment = 1
+text = ""
+
+[node name="ActionDockPanel" type="PanelContainer" parent="HUD"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -290.0
+offset_top = -54.0
+offset_right = 290.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="DockRow" type="HBoxContainer" parent="HUD/ActionDockPanel"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 8
+
+[node name="BtnScanRuin" type="Button" parent="HUD/ActionDockPanel/DockRow"]
+visible = false
+layout_mode = 2
+text = "★ SCAN RUIN [E]"
+
+[node name="BtnMine" type="Button" parent="HUD/ActionDockPanel/DockRow"]
+visible = false
+layout_mode = 2
+text = "◈ MINE [F]"
+
+[node name="BtnExit" type="Button" parent="HUD/ActionDockPanel/DockRow"]
+layout_mode = 2
+text = "▲ EXIT CAVE [ESC]"

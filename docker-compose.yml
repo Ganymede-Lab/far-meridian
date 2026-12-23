@@ -1,0 +1,20 @@
+services:
+  verlet-server:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    container_name: verlet-frontier-server
+    restart: unless-stopped
+    ports:
+      - "8787:8787"
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "8787"
+      STORAGE_DRIVER: "sqlite"
+      STATE_PATH: "/data/universe.sqlite"
+      SEISMIC_CYCLE_SECONDS: "3600"
+    volumes:
+      - verlet_data:/data
+
+volumes:
+  verlet_data:

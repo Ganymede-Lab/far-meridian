@@ -1,0 +1,92 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scenes/planet_surface/planet_surface.gd" id="1_surf"]
+
+[node name="PlanetSurface" type="Node2D"]
+script = ExtResource("1_surf")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(1.15, 1.15)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="WeatherOverlay" type="Control" parent="HUD"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopPanel" type="PanelContainer" parent="HUD"]
+offset_left = 14.0
+offset_top = 48.0
+offset_right = 540.0
+offset_bottom = 140.0
+
+[node name="Margin" type="MarginContainer" parent="HUD/TopPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 6
+
+[node name="InfoLabel" type="Label" parent="HUD/TopPanel/Margin"]
+layout_mode = 2
+text = "SURFACE"
+
+[node name="MiniMapControl" type="Control" parent="HUD"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -208.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = 176.0
+grow_horizontal = 0
+mouse_filter = 2
+
+[node name="BottomPanel" type="PanelContainer" parent="HUD"]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -350.0
+offset_top = -96.0
+offset_right = 350.0
+offset_bottom = -62.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Margin" type="MarginContainer" parent="HUD/BottomPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 5
+
+[node name="PromptLabel" type="Label" parent="HUD/BottomPanel/Margin"]
+layout_mode = 2
+horizontal_alignment = 1
+text = ""
+
+[node name="ActionDockPanel" type="PanelContainer" parent="HUD"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -560.0
+offset_top = -54.0
+offset_right = 560.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="DockRow" type="HFlowContainer" parent="HUD/ActionDockPanel"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 5

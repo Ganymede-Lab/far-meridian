@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Far Meridian — Production Bible, Feature Tiers &amp; Sprite Art Sheet</title>
+<style>
+  @page {
+    size: letter portrait;
+    margin: 0.48in 0.5in 0.52in 0.5in;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #111827;
+    background: #f3f4f6;
+    margin: 0;
+    padding: 24px;
+    font-size: 11px;
+    line-height: 1.38;
+  }
+  .page-sheet {
+    max-width: 920px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 28px 34px 36px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    border-radius: 6px;
+  }
+  .print-bar {
+    max-width: 920px;
+    margin: 0 auto 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-size: 12px;
+  }
+  .print-btn {
+    background: #38bdf8;
+    color: #0f172a;
+    border: none;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+  }
+  .print-btn:hover { background: #7dd3fc; }
+  header {
+    border-bottom: 2.5px solid #0f172a;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 21px;
+    letter-spacing: 0.6px;
+    color: #0f172a;
+  }
+  header .subtitle {
+    margin: 3px 0 0;
+    font-size: 11.5px;
+    color: #475569;
+  }
+  header .meta {
+    text-align: right;
+    font-size: 10px;
+    color: #334155;
+    line-height: 1.45;
+  }
+  h2 {
+    margin: 18px 0 8px;
+    font-size: 14px;
+    color: #0f172a;
+    background: #f1f5f9;
+    border-left: 4px solid #0f172a;
+    padding: 5px 9px;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+  }
+  h3 {
+    margin: 12px 0 5px;
+    font-size: 12px;
+    color: #1e293b;
+    border-bottom: 1px solid #cbd5e1;
+    padding-bottom: 2px;
+  }
+  .legend-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 8px 0 12px;
+  }
+  .legend-box {
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 6px 8px;
+    background: #fafafa;
+    font-size: 10.2px;
+  }
+  .callout {
+    border: 1px solid #94a3b8;
+    border-left: 3.5px solid #0284c7;
+    background: #f8fafc;
+    padding: 7px 10px;
+    margin: 8px 0 12px;
+    font-size: 10.5px;
+  }
+  .callout ul { margin: 4px 0 0; padding-left: 17px; }
+  .callout li { margin-bottom: 2px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6px 0 12px;
+    font-size: 10px;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 4px 6px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #e2e8f0;
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 9.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.25px;
+  }
+  tr:nth-child(even) td { background: #f8fafc; }
+  tr { break-inside: avoid; page-break-inside: avoid; }
+  .c { text-align: center; }
+  .chk {
+    text-align: center;
+    font-size: 13px;
+    line-height: 1;
+    width: 24px;
+  }
+  .tier {
+    display: inline-block;
+    font-weight: 800;
+    font-size: 9.5px;
+    padding: 1.5px 6px;
+    border-radius: 3px;
+    border: 1px solid;
+    white-space: nowrap;
+  }
+  .t1 { background: #fef3c7; color: #92400e; border-color: #d97706; }
+  .t2 { background: #e0f2fe; color: #075985; border-color: #0284c7; }
+  .t3 { background: #dcfce7; color: #166534; border-color: #16a34a; }
+  .st {
+    display: inline-block;
+    font-weight: 700;
+    font-size: 8.8px;
+    padding: 1px 4px;
+    border-radius: 3px;
+    border: 1px solid;
+    white-space: nowrap;
+  }
+  .st-done { background: #dcfce7; color: #166534; border-color: #16a34a; }
+  .st-ai { background: #fee2e2; color: #991b1b; border-color: #dc2626; }
+  .st-proc { background: #f1f5f9; color: #334155; border-color: #94a3b8; }
+  code {
+    font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+    font-size: 9.2px;
+    background: #f1f5f9;
+    padding: 0.5px 3px;
+    border-radius: 2px;
+    color: #0f172a;
+  }
+  .dims {
+    font-family: "Cascadia Mono", Consolas, monospace;
+    font-weight: 700;
+    white-space: nowrap;
+    text-align: center;
+  }
+  .page-break {
+    page-break-before: always;
+    break-before: page;
+  }
+  .checklist {
+    list-style: none;
+    padding-left: 0;
+    margin: 6px 0 10px;
+  }
+  .checklist li {
+    padding: 4px 6px;
+    border-bottom: 1px dotted #cbd5e1;
+    font-size: 10.5px;
+  }
+  .footer-note {
+    margin-top: 14px;
+    padding-top: 8px;
+    border-top: 1.5px solid #cbd5e1;
+    font-size: 9.8px;
+    color: #475569;
+    display: flex;
+    justify-content: space-between;
+  }
+  @media print {
+    body { background: #ffffff; padding: 0; font-size: 9.8px; }
+    .print-bar { display: none !important; }
+    .page-sheet { box-shadow: none; padding: 0; max-width: none; border-radius: 0; }
+    th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .tier, .st, h2, .callout, .legend-box { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    table { font-size: 9.2px; }
+    code { font-size: 8.5px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="print-bar">
+  <span><strong>FAR MERIDIAN — Printable Production Bible</strong> (Feature Tiers + 103-Asset Sprite Sheet + Retroid Pocket 6 Checklist)</span>
+  <button class="print-btn" onclick="window.print()">Print / Save PDF (Ctrl+P)</button>
+</div>
+
+<div class="page-sheet">
+  <header>
+    <div>
+      <h1>FAR MERIDIAN — PRODUCTION BIBLE &amp; SPRITE SHEET</h1>
+      <div class="subtitle">Feature Maturity Tiers (T1–T3) • Complete Hand-Drawn Art Replacement Spec • ROCKNIX / Retroid Pocket 6 Checklist</div>
+    </div>
+    <div class="meta">
+      <strong>Snapshot:</strong> 2026-12-20 • M10.1B + Track A–D<br>
+      <strong>Engine:</strong> Godot 4.7.2 (GL Compat)<br>
+      <strong>Server:</strong> Node.js v24 + SQLite WAL
+    </div>
+  </header>
+
+  <!-- ==================== PART 1 ==================== -->
+  <h2>Part 1: Game Feature Maturity Audit (T1 / T2 / T3)</h2>
+
+  <div class="legend-grid">
+    <div class="legend-box"><span class="tier t1">T1 INTRO</span><br>Core loop exists &amp; runs; needs deeper gameplay loops, tuning, or UX expansion.</div>
+    <div class="legend-box"><span class="tier t2">T2 POLISH</span><br>Full playable loop verified; needs hand-drawn art pass, balance/drop-rate tuning, or polish.</div>
+    <div class="legend-box"><span class="tier t3">T3 COMPLETE</span><br>Production-grade, verified with automated suites, structurally ready for v1.0.</div>
+  </div>
+
+  <h3>1A. Flight, Navigation &amp; Ship Fleet</h3>
+  <table>
+    <thead>
+      <tr><th style="width:23%">Feature / System</th><th class="c" style="width:9%">Tier</th><th style="width:38%">Current State</th><th style="width:30%">What Moves It to Next Tier</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Newtonian Flight &amp; RCS</strong></td><td class="c"><span class="tier t3">T3</span></td><td>Thrust, reverse, <code>Q/E</code> rotate, <code>A/D</code> strafe, brake, Cruise <code>[V]</code>, Orbit/L-Hold <code>[O]</code>, gamepad analog flight.</td><td>Complete (minor handheld strafe chord polish).</td></tr>
+      <tr><td><strong>Apollo Orbital Descent &amp; Ascent</strong></td><td class="c"><span class="tier t3">T3</span></td><td>Planet-frame Verlet de-orbit (<code>orbital_descent.gd</code>), rim LZ pins + wild drops, ship-ring Prograde/Retrograde &amp; burn-window cue, <strong>4-hull normalized AGC <code>BURN_BABY_BURN</code></strong> (<code>8/8</code> verified), <strong>Co-op WS Reentry/Ascent Plume sync</strong>, <strong>Deck/Retroid controller chords</strong>, <code>8.0</code> liftoff RCS reserve, origin-continuous ascent.</td><td><strong>Complete!</strong></td></tr>
+      <tr><td><strong>Blink-Warp &amp; Galaxy Map</strong></td><td class="c"><span class="tier t3">T3</span></td><td>WS-synced Micro-Blink, Hyper-Warp fuel guard (<code>8F/LY</code>) + Fuel Range Ring, <code>hasStar()</code> void guard, <strong>Bayer pixel-art star sprites</strong>, smooth zoom (<code>0.45×–2.20×</code>), <code>HOME/SHIP/CITADEL</code> pills, <code>[?]</code> Symbol Legend, <code>WarpTransitOverlay</code>.</td><td><strong>Complete!</strong> <em>(Future: dark miasma sectors.)</em></td></tr>
+      <tr><td><strong>Solar System Scale &amp; Parallax</strong></td><td class="c"><span class="tier t3">T3</span></td><td><code>0.58×</code> <code>SolarStarfield</code>, frustum-culled <code>PlanetVisualLayer</code>, <code>~42,700px</code> scale, <strong>GPU PixelJunk metaball &amp; Bayer-dithered solar prominence arches (<code>pixel_star.gdshader</code>) + tapered CME darts</strong>, cinematic flare heat vignette/tint/rumble, Shadow Cones, and <strong>zoom-adaptive orbit/label LOD</strong>.</td><td><strong>Complete!</strong> <em>(Future: miasma/ion storms.)</em></td></tr>
+      <tr><td><strong>Player Ship Classes (4 Hulls)</strong></td><td class="c"><span class="tier t2">T2</span></td><td>Data-driven <code>ships.json</code> w/ <code>size_class</code> &amp; <code>pad_scale</code>, <strong>10-layer Procreate <code>Frontier Explorer</code></strong> (<code>ExplorerRenderer</code>), Progression <code>unlock_interceptor</code>, fixed Capship cargo &amp; Interceptor mining, Ship Selector <code>[U]</code>.</td><td><strong>T3 Checklist:</strong> Add Explorer/Interceptor signature upgrades; swap in Procreate PNGs for Miner, Hauler &amp; Interceptor.</td></tr>
+      <tr><td><strong>Citadel Carrier</strong></td><td class="c"><span class="tier t2">T2</span></td><td>9-layer animated Procreate V1 + volumetric Forward Lightbar <code>[K]</code>, <strong>2-ship Citadel hangar cap</strong>, 5-day orbit/berth parking w/ TTL &amp; tandem mooring, shuttle bay glide.</td><td><strong>T3 Checklist:</strong> V2 Procreate art pass. <em>(Future: Lightbar + dark miasma.)</em></td></tr>
+      <tr><td><strong>Sovereign Capital Ship &amp; Drydock</strong></td><td class="c"><span class="tier t2">T2</span></td><td>Separate flagship, 3+ gantry Drydock + airlock, 6 hardpoints (fixed salvage refund), 6 walkable co-op decks (<code>/api/capship/:slug</code>, clean bay), bay transfers.</td><td><strong>T3 Checklist:</strong> Enlarge hull (<code>260×136</code> / <code>384×208</code> px) + grand <strong>8-Berth Physicalized Launch Bay</strong> (4 Port + 4 Starboard ships w/ taxi/launch anims) &amp; separate Crew Shuttle room (legacy <code>Dart Explorer</code>); free-space orbit save; slot-specialized upgrades; Procreate art.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>1B. Planetary Exploration, Caves &amp; Base Building</h3>
+  <table>
+    <thead>
+      <tr><th style="width:23%">Feature / System</th><th class="c" style="width:9%">Tier</th><th style="width:38%">Current State</th><th style="width:30%">What Moves It to Next Tier</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Continental Torus Planet Maps</strong></td><td class="c"><span class="tier t2">T2</span></td><td>Seamless N/S/E/W continents (<code>512 / 1536 / 2560</code>), 96-chunk LRU cache, 5 regional archetypes w/ <strong>biome-shifted Lush tree groves &amp; flora, regional cues, Region-Entry Banner &amp; click-to-pin <code>[M]</code> custom waypoints</strong>, Signal Relays, Survey Beacons.</td><td><strong>T3 Checklist (Art Only!):</strong> Procreate POI sprites (Table F).</td></tr>
+      <tr><td><strong>On-Foot, Zephyr Skiff &amp; Vehicles</strong></td><td class="c"><span class="tier t2">T2</span></td><td>Astronaut movement, <strong>5-layer Procreate <code>Zephyr Chase</code> Walkable Coasting Skiff (<code>SkiffRenderer</code>)</strong> (boat-like coasting &amp; drift, <code>[V]</code> releases Bow Helm to walk the open rails &amp; fire while coasting, <code>[E]</code> dismounts/boards, 30-unit <strong>Skiff Saddlebag</strong> wired into <code>[J]</code>), bio-scanner, persisted LZ resume.</td><td><strong>T3 Checklist:</strong> Procreate astronaut sprite (Table F); <em>(Future: nimble 1-person <strong>Solo Surface Speeder</strong> bike separate from the coasting Skiff flatboat).</em></td></tr>
+      <tr><td><strong>Caves &amp; Drillable Cliffs</strong></td><td class="c"><span class="tier t2">T2</span></td><td>Hourly <code>seismic_cycle_id</code> w/ rollover evacuation + persisted regional <code>dungeon_id</code>, 8-light headlamp shader, vent shield damage (<code>-14 SHD</code>), Crystal Blooms, WS Pulse Drill w/ <strong>rock-fracture SFX &amp; cavern echo ambience</strong>, Q-Core drops.</td><td><strong>T3 Checklist (Art Only!):</strong> Procreate cave prop art (Table F). <em>(Future: L2 Deep Shafts.)</em></td></tr>
+      <tr><td><strong>Outposts &amp; Ground Fabricator</strong></td><td class="c"><span class="tier t2">T2</span></td><td>10 shared structures, <strong>12-tile local Solar micro-grids</strong> + conduits + Survey Beacon power check, offline ledgers w/ <code>tx_id</code> collect, Ground Fab Kits, <strong>Wild FOB Pad terminal parity</strong>, Turrets &amp; Shields, <code>403</code> owner/NPC + <code>64/planet</code> cap guards.</td><td><strong>T3 Checklist (Art Only!):</strong> Procreate building sprites (Table E).</td></tr>
+      <tr><td><strong>Planetary Fauna &amp; Bosses</strong></td><td class="c"><span class="tier t2">T2</span></td><td>10 biome species (co-op synced, <strong>crisp Charger/Spitter telegraphs</strong>, <strong>WS-synced Defense Turret VFX</strong>) + 26-layer articulated <strong>Toxic Hulk</strong> boss w/ <strong>Toxic Broodling spawns</strong>, Sovereign Core &amp; Capship BP drops.</td><td><strong>T3 Checklist (Art + Future Bosses):</strong> Procreate art for 10 fauna (Table G) + future biome apex bosses.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>1C. Stations, Economy, Combat, Server &amp; Platforms</h3>
+  <table>
+    <thead>
+      <tr><th style="width:23%">Feature / System</th><th class="c" style="width:9%">Tier</th><th style="width:38%">Current State</th><th style="width:30%">What Moves It to Next Tier</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Modular Space Station Exterior</strong></td><td class="c"><span class="tier t2">T2</span></td><td>14 snap-grid modules w/ strict parent/clearance rules &amp; BFS load-bearing salvage guard, <code>403</code> owner guards, Build Mode <code>[B]</code>, 3+ Drydock, free-berth priority, 8h locks, and <strong>Post-Siege Station Shield Repair</strong> (ore-funded; all non-criminal pilots, criminal <code>403</code> blocked).</td><td><strong>T3 Checklist (Art Only!):</strong> 14 Procreate module PNGs. <em>(Future: rating-based service rules.)</em></td></tr>
+      <tr><td><strong>Station Interiors &amp; Docking Hubs</strong></td><td class="c"><span class="tier t2">T2</span></td><td>1:1 walkable rooms, <strong>Sub-Deck Hangar Storage (<code>4× piers</code>)</strong>, <code>[S]/[M]/[L]</code> bay classes, <strong>2-Stage Same-Pad Hydraulic Elevator</strong>, <strong>Hangar Blast-Door Fly-Out</strong>, Fleet Dispatch, BFS floor guides, walk-in boarding, <code>409</code> slot &amp; <code>tx_id</code> research guards.</td><td><strong>T3 Checklist:</strong> Procreate room-blended props (Table D) &amp; deck ambience/crew life.</td></tr>
+      <tr><td><strong>Cargo Manifest &amp; Station Kits</strong></td><td class="c"><span class="tier t2">T2</span></td><td>Location-scoped <code>[J]</code> Cargo Manifest (Ship / <strong>Skiff Saddlebag</strong> / Citadel / Station), Ground Fab Kits, Orbital Fab bypass, atomic SQLite <code>tx_id</code> transfers, and <strong>1-click <code>TRANSFER ALL</code> / <code>KITS</code> / <code>FILL HOLD</code> / <code>CITADEL → STATION</code></strong>.</td><td><strong>T3 Checklist:</strong> Plug in future Capship Vault; Procreate icons.</td></tr>
+      <tr><td><strong>Frontier Charter (10 Tiers)</strong></td><td class="c"><span class="tier t2">T2</span></td><td>10 progressive tiers + strict <code>player_name</code> ownership isolation (ignores NPCs/others), overflow ore → Citadel vault, <code>drop_rates</code> w/ Q-Core pity.</td><td><strong>T3 Checklist:</strong> Playtest drop-rate/reward tuning; optional narrative codex missions.</td></tr>
+      <tr><td><strong>Living NPC Factions</strong></td><td class="c"><span class="tier t2">T2</span></td><td>Lazy universal-clock <code>0.12×</code> growth across ~18% real-star frontier sectors (4 factions, Stage 3 cap, clear-apron outposts, compliant stations, Galaxy Map emblems, trade premiums, PvE escorts).</td><td><strong>T3 Checklist:</strong> Faction Procreate ship sprites; dynamic standing/diplomacy hooks; optional PvE bounties/raids.</td></tr>
+      <tr><td><strong>Automated Logistics Couriers</strong></td><td class="c"><span class="tier t2">T2</span></td><td>Zero-CPU universal-clock Bezier couriers, bit-exact co-op sync, strict per-player ownership (<code>6/pilot</code>).</td><td><strong>T3 Checklist:</strong> Procreate courier sprites; route-filter overview. <em>(Future: escort/pirate raids.)</em></td></tr>
+      <tr><td><strong>Orbital Trade &amp; Blueprints</strong></td><td class="c"><span class="tier t1">T1</span></td><td>Trade Concourse 4-commodity market (15m windows), NPC premiums, Brokerage buffs, 6 Exotic Blueprints &amp; Frontier richness.</td><td><strong>T2/T3 Checklist:</strong> Dynamic supply/demand reaction, player market orders, deeper blueprint crafting trees.</td></tr>
+      <tr><td><strong>Space Combat &amp; Factions</strong></td><td class="c"><span class="tier t2">T2</span></td><td>Laser/Railgun/Missiles/PD, Tow-Cable, Outlaw Drone, 3 Frontier Alien Factions + Bosses, NPC faction patrols, Security patrols, and <strong>Room-Host WS Co-op Sync</strong> (<code>space_enemy_sync/hit/kill/shot</code> w/ shared HP &amp; Boss assist credit!).</td><td><strong>T3 Checklist (Art Only!):</strong> Procreate faction ship &amp; boss sprites (Table B).</td></tr>
+      <tr><td><strong>Live Server &amp; Persistence</strong></td><td class="c"><span class="tier t3">T3</span></td><td>Node.js v24 WS/REST + SQLite WAL, atomic <code>tx_id</code> ledger, bit-exact <code>hasStar()</code> on all routes, server-authoritative bounty/standing &amp; rate-limit guards, 50-player WS backpressure + eviction, <code>41/41</code> adversarial security scenarios PASS.</td><td>Automated DB backup rotation, alliance permissions, free-space Capship orbit save.</td></tr>
+      <tr><td><strong>Audio, Shaders &amp; Visual FX</strong></td><td class="c"><span class="tier t3">T3</span></td><td>Pixel Planet &amp; Metaball Star Shader Engine, CRT/Bloom, 8-light cave shader, <strong>persisted SFX/BGM Volume Sliders</strong>, <strong>Mute-on-Unfocus</strong>, <strong>Dynamic Combat/Boss Synth Tension Layer</strong>, cave/skiff/Apollo SFX.</td><td><strong>Audio T3 Complete!</strong> <em>(Visuals: continue Procreate sprite rollout.)</em></td></tr>
+      <tr><td><strong>UI, Menus &amp; Modal Layout Polish</strong></td><td class="c"><span class="tier t3">T3</span></td><td>Unified <code>TerminalUI</code> theme, <strong>viewport-clamped centered modals</strong> (720p/800p/1080p/ultrawide), <strong>backdrop dimmers</strong>, scrollable Fabricator/Trade/Capship/Interior modals, <strong>gamepad focus rings</strong>, <code>QuickBar</code>-safe HUD offsets, wrapping Action Dock &amp; elevated toasts.</td><td><strong>Complete!</strong></td></tr>
+      <tr><td><strong>Steam Deck / Gamepad Controls</strong></td><td class="c"><span class="tier t3">T3</span></td><td>41 mapped actions, Right-Stick virtual cursor, dynamic glyphs, zero-<code>RB</code> layout, <strong>Apollo Descent &amp; Build chords</strong>, and <strong>1-command SSH deploy (<code>deploy_steamdeck.ps1</code>)</strong>.</td><td><strong>Complete!</strong> <em>(Optional: SteamOS IME naming test.)</em></td></tr>
+      <tr><td><strong>ROCKNIX / Retroid Pocket 6</strong></td><td class="c"><span class="tier t2">T2</span></td><td>Native Linux <code>arm64</code> Wayland + Turnip Vulkan 1.4 + frustum culling, <strong>720p/800p safe-area HUD &amp; modal clamping</strong>, Descent/Build chords, <strong><code>--log-file</code> log capture</strong> &amp; 1-command SSH deploy.</td><td><strong>T3 Checklist:</strong> Next live Retroid hardware sanity pass.</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ==================== PART 2 ==================== -->
+  <div class="page-break"></div>
+  <h2>Part 2: Procreate Export Standards &amp; Master Sprite Sheet (103 Assets)</h2>
+
+  <div class="callout">
+    <strong>Procreate Pixel-Art Drop-In Rules (Keep Next to Your iPad):</strong>
+    <ul>
+      <li><strong>Facing / Orientation:</strong> All <strong>Ships, Couriers &amp; Hover-Skiff</strong> top-down with <strong>nose pointing RIGHT (+X)</strong>, symmetric across horizontal center. <strong>Fauna &amp; Bosses</strong> side/3/4 profile facing <strong>RIGHT (+X)</strong> (like Toxic Hulk — Godot mirrors left). <strong>Station Modules</strong> square canvas with airlock collars centered cleanly on N/S/E/W edges.</li>
+      <li><strong>Format &amp; Edges:</strong> Transparent <code>.png</code>, 1px binary pixel brush (no anti-aliased fuzzy edges), dark navy/charcoal outline (<code>#121824</code>–<code>#19212e</code>) for contrast over space &amp; bright biomes.</li>
+      <li><strong>Multi-Layer Rigs</strong> (Citadel, Capship, Bosses, Turret): Export every layer at the <strong>exact same canvas W × H</strong> so pivots align automatically in Godot.</li>
+      <li><strong>Keep Procedural / Existing:</strong> <em>Planets &amp; Moons</em> stay on the Pixel Planet Shader Engine (already awesome!). <em>Terrain &amp; Cave tilesets</em> stay on your current packs unless you want bespoke tiles later.</li>
+    </ul>
+  </div>
+
+  <h3>Table A: Player Ships, Capital Ship Hardpoint Pods &amp; Logistics Couriers (14 Assets)</h3>
+  <table>
+    <thead>
+      <tr><th class="chk">✓</th><th style="width:22%">Object / ID</th><th class="c" style="width:11%">Procreate W×H</th><th class="c" style="width:9%">In-Game</th><th style="width:27%">View &amp; Art / Layer Notes</th><th class="c" style="width:11%">Status</th><th style="width:17%">Target Path (<code>sprites/</code>)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="chk">☑</td><td><strong>Frontier Explorer</strong> (<code>explorer</code>)</td><td class="dims">40 × 40</td><td class="c">32×22</td><td>Top-down +X; <strong>10-layer Procreate V1 done</strong> (<code>ExplorerRenderer</code>; legacy <code>Dart Explorer</code> saved for Capship shuttle)</td><td class="c"><span class="st st-done">DRAWN V1</span></td><td><code>ships/explorer/*.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Prospector Miner</strong> (<code>miner</code>)</td><td class="dims">48 × 48</td><td class="c">30×30</td><td>Top-down +X; yellow industrial rig, twin mining prongs</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>ships/miner.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Atlas Hauler</strong> (<code>hauler</code>)</td><td class="dims">64 × 48</td><td class="c">36×30</td><td>Top-down +X; twin orange side cargo pods, bulky prow</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>ships/hauler.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Viper Interceptor</strong> (<code>interceptor</code>)</td><td class="dims">48 × 32</td><td class="c">26×22</td><td>Top-down +X; sleek crimson swept-wing fighter</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>ships/interceptor.png</code></td></tr>
+      <tr><td class="chk">☑</td><td><strong>Citadel Carrier</strong> (<code>carrier</code>)</td><td class="dims">128 × 96*</td><td class="c">64×42</td><td>Top-down +X; <strong>9-layer V1 done</strong> (*suggested V2 upscale)</td><td class="c"><span class="st st-done">DRAWN V1</span></td><td><code>ships/citadel/*.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Sovereign Capship</strong> (<code>capship</code>)</td><td class="dims">384 × 208*</td><td class="c">260×136</td><td>Top-down +X; <strong>enlarged for 4+4 Launch Bay</strong> (<code>hull</code>, <code>engines</code>, <code>bay_doors</code>, <code>lights</code>)</td><td class="c"><span class="st st-ai">REPLACE AI</span></td><td><code>ships/capship/hull.png</code></td></tr>
+      <tr><td class="chk">☐</td><td>Pod: <strong>Aegis Shield Wing</strong></td><td class="dims">48 × 32</td><td class="c">32×22</td><td>Top-down +X; bolts to Capship wing/bow, cyan emitters</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>ships/capship/mod_shield_wing.png</code></td></tr>
+      <tr><td class="chk">☐</td><td>Pod: <strong>Broadside Rail Battery</strong></td><td class="dims">48 × 32</td><td class="c">32×22</td><td>Top-down +X; twin armored railgun barrels</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>ships/capship/mod_rail_battery.png</code></td></tr>
+      <tr><td class="chk">☐</td><td>Pod: <strong>Point-Defense Array</strong></td><td class="dims">48 × 32</td><td class="c">32×22</td><td>Top-down +X; rotary turret dome + green sensors</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>ships/capship/mod_pd_array.png</code></td></tr>
+      <tr><td class="chk">☐</td><td>Pod: <strong>Fusion Thruster Nacelle</strong></td><td class="dims">48 × 32</td><td class="c">32×22</td><td>Top-down +X; heavy rear engine bell + blue vents</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>ships/capship/mod_thruster_nacelle.png</code></td></tr>
+      <tr><td class="chk">☐</td><td>Pod: <strong>Armored Vault Pod</strong></td><td class="dims">48 × 32</td><td class="c">32×22</td><td>Top-down +X; ribbed gold/steel bulk cargo module</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>ships/capship/mod_cargo_bay.png</code></td></tr>
+      <tr><td class="chk">☐</td><td>Pod: <strong>Mobile Refinery Core</strong></td><td class="dims">48 × 32</td><td class="c">32×22</td><td>Top-down +X; glowing violet plasma furnace + pipes</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>ships/capship/mod_refinery_core.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Helios Fuel Tanker</strong> (Courier)</td><td class="dims">32 × 32</td><td class="c">18×18</td><td>Top-down +X; automated drone w/ emerald fuel tanks</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>ships/courier_fuel.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Mule Ore Courier</strong> (Courier)</td><td class="dims">32 × 32</td><td class="c">18×18</td><td>Top-down +X; automated drone w/ amber ore hopper</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>ships/courier_ore.png</code></td></tr>
+    </tbody>
+  </table>
+
+  <h3>Table B: Enemy, Alien Faction &amp; Security Space Ships (8 Assets)</h3>
+  <table>
+    <thead>
+      <tr><th class="chk">✓</th><th style="width:23%">Ship / ID</th><th class="c" style="width:11%">Procreate W×H</th><th class="c" style="width:9%">In-Game</th><th style="width:27%">Faction Visual Direction (Top-Down, Nose +X)</th><th class="c" style="width:11%">Status</th><th style="width:16%">Target Path (<code>sprites/</code>)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="chk">☑</td><td><strong>Outlaw Drone Raider</strong></td><td class="dims">32 × 32</td><td class="c">24×24</td><td>Your original hand-drawn rogue fighter!</td><td class="c"><span class="st st-done">DRAWN V1</span></td><td><code>enemies/drone_raider.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Security Patrol Drone</strong></td><td class="dims">32 × 32</td><td class="c">24×24</td><td>Sleek white/cyan frontier patrol interceptor</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>enemies/security_patrol.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Vexari Raider</strong></td><td class="dims">36 × 36</td><td class="c">26×26</td><td>Crimson/orange jagged swarm fighter</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>enemies/vexari_raider.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Vexari Dread-Corvette</strong> (Boss)</td><td class="dims">80 × 56</td><td class="c">52×38</td><td>Crimson torpedo bays, aggressive forward mandibles</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>enemies/vexari_boss.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Kethril Drone</strong></td><td class="dims">36 × 36</td><td class="c">26×26</td><td>Violet/cyan crystalline organic hive craft</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>enemies/kethril_drone.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Kethril Arch-Cruiser</strong> (Boss)</td><td class="dims">80 × 56</td><td class="c">54×40</td><td>Faceted crystal ring warship w/ glowing phase core</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>enemies/kethril_boss.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Aurelian Lancer</strong></td><td class="dims">36 × 36</td><td class="c">26×26</td><td>Gold/ivory armored needle fighter</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>enemies/aurelian_lancer.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Aurelian Siege Frigate</strong> (Boss)</td><td class="dims">88 × 56</td><td class="c">56×38</td><td>Heavy gilded prow railgun + layered armor plates</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>enemies/aurelian_boss.png</code></td></tr>
+    </tbody>
+  </table>
+
+  <h3>Table C: Space Station Exterior Modules (14 Assets — 36×36 Snap Grid)</h3>
+  <table>
+    <thead>
+      <tr><th class="chk">✓</th><th style="width:22%">Module / ID</th><th class="c" style="width:11%">Procreate W×H</th><th class="c" style="width:10%">Sockets</th><th style="width:28%">Top-Down Architectural Identity (Collars Centered on Edges)</th><th class="c" style="width:10%">Status</th><th style="width:16%">Target Path (<code>sprites/</code>)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="chk">☐</td><td><strong>Station Core Hub</strong> (<code>core_hub</code>)</td><td class="dims">48 × 48</td><td class="c">N/S/E/W</td><td>Octagonal central anchor core, cyan holo-dome</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>station/core_hub.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Pressurized Corridor</strong> (<code>corridor</code>)</td><td class="dims">48 × 48</td><td class="c">E/W</td><td>Horizontal reinforced bulkhead tube w/ cyan ribs</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>station/corridor.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Quad Junction Hub</strong> (<code>cross_hub</code>)</td><td class="dims">48 × 48</td><td class="c">N/S/E/W</td><td>4-way armored atrium intersection</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>station/cross_hub.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Orbital Solar Wing</strong> (<code>solar_wing</code>)</td><td class="dims">48 × 48</td><td class="c">E/W</td><td>Central walkway spine + amber/copper panels N &amp; S</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>station/solar_wing.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Shuttle Docking Pier</strong> (<code>docking_pier</code>)</td><td class="dims">48 × 48</td><td class="c">W (open E)</td><td>Recessed landing apron + green approach chevrons</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>station/docking_pier.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Citadel Berth</strong> (<code>citadel_berth</code>)</td><td class="dims">48 × 48</td><td class="c">W (arm E)</td><td>Twin exterior clamping umbilical arms + gold beacons</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>station/citadel_berth.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Capship Drydock</strong> (<code>capship_drydock</code>)</td><td class="dims">48 × 48</td><td class="c">E/W (3+)</td><td>Heavy violet/amber gantry rails (tiles cleanly in a row)</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>station/capship_drydock.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Orbital Cargo Vault</strong> (<code>orbital_vault</code>)</td><td class="dims">48 × 48</td><td class="c">E/W</td><td>Reinforced gold/steel bulk ore storage pods</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>station/orbital_vault.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Cryo Fuel Depot</strong> (<code>fuel_depot</code>)</td><td class="dims">48 × 48</td><td class="c">E/W</td><td>Emerald/cyan pressurized cryo-fuel spheres</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>station/fuel_depot.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Orbital Fabricator Bay</strong></td><td class="dims">48 × 48</td><td class="c">E/W</td><td>Violet foundry hull w/ warm orange forge skylight</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>station/fabricator_bay.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Orbital Trade Concourse</strong></td><td class="dims">48 × 48</td><td class="c">W (pod)</td><td>Wide gilded dome w/ glowing emerald market ring</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>station/trade_concourse.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Habitat &amp; Crew Deck</strong> (<code>hab_module</code>)</td><td class="dims">48 × 48</td><td class="c">W (pod)</td><td>Bioluminescent green dome windows + warm deck lights</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>station/hab_module.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Quantum Jump Gate</strong> (<code>jump_gate</code>)</td><td class="dims">48 × 48</td><td class="c">W (ring E)</td><td>Violet/cyan warp ring (optional animated energy frame)</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>station/jump_gate.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Security Spire</strong> (<code>security_spire</code>)</td><td class="dims">48 × 48</td><td class="c">W (dish E)</td><td>Red/cyan radar dish + point-defense emitter</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>station/security_spire.png</code></td></tr>
+    </tbody>
+  </table>
+
+  <!-- ==================== PAGE 3 ==================== -->
+  <div class="page-break"></div>
+
+  <h3>Table D: Space Station &amp; Capship Interior Props (12 Assets — Room-Blended Top-Down)</h3>
+  <table>
+    <thead>
+      <tr><th class="chk">✓</th><th style="width:23%">Interior Prop / ID</th><th class="c" style="width:11%">Procreate W×H</th><th style="width:19%">Rooms Used In</th><th style="width:22%">Visual Identity</th><th class="c" style="width:9%">Status</th><th style="width:14%">Target Path</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="chk">☐</td><td><strong>Solar Power Inverter</strong></td><td class="dims">48 × 48</td><td>Solar, Cryo</td><td>Copper coils + amber capacitor banks</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>interior/solar_inverter.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Bulkhead Shield Emitter</strong></td><td class="dims">48 × 48</td><td>Bridge, Docks, Gate, Ops</td><td>Armored pylon + red/cyan field ring</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>interior/shield_emitter.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Commodity Brokerage Desk</strong></td><td class="dims">48 × 48</td><td>Trade Promenade</td><td>Curved gold desk + holo market graph</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>interior/trade_ticker.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Quantum Research Core</strong></td><td class="dims">48 × 48</td><td>Bridge, Fab, Gate, Ops</td><td>Glass cylinder + floating cyan data core</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>interior/research_core.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Deep-Space Interferometer</strong></td><td class="dims">48 × 48</td><td>Bridge, Fab, Gate, Ops</td><td>Star-chart holo table + violet dishes</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>interior/deep_scanner_node.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Nano-Assembly Lathe</strong></td><td class="dims">48 × 48</td><td>Docks, Vault, Cryo, Fab</td><td>Robotic 3D-printer arm + weld bed</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>interior/fabricator_lathe.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Zero-G Crew Lounge</strong></td><td class="dims">48 × 48</td><td>Corr, Atrium, Hab, Trade</td><td>Curved booths, low table, warm lamp</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>interior/crew_lounge.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Hydroponics Bio-Pod</strong></td><td class="dims">48 × 48</td><td>Corr, Atrium, Hab, Trade</td><td>Lit glass planter beds w/ alien crops</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>interior/hydroponics_bay.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Bridge Holo-Table</strong></td><td class="dims">64 × 48</td><td>Bridge / Capship</td><td>Central tactical star-system projection</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>interior/bridge_console.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Airlock Boarding Terminal</strong></td><td class="dims">32 × 32</td><td>Docking / Airlocks</td><td>Green airlock dispatch kiosk</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>interior/airlock_terminal.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Research Wing Console</strong></td><td class="dims">32 × 32</td><td>Ops / Trade / Fab / Gate</td><td>Dual-screen console (tinted per wing)</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>interior/research_terminal.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Deck Bulkhead Door</strong></td><td class="dims">48 × 24</td><td>All room thresholds</td><td>Heavy sliding pressure door (open/shut)</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>interior/bulkhead_door.png</code></td></tr>
+    </tbody>
+  </table>
+
+  <h3>Table E: Planetary Outpost Buildings (10 Assets — 44×44 Tile Footprint)</h3>
+  <table>
+    <thead>
+      <tr><th class="chk">✓</th><th style="width:22%">Building / ID</th><th class="c" style="width:11%">Procreate W×H</th><th class="c" style="width:9%">In-Game</th><th style="width:30%">Visual &amp; Layer Notes (Top-Down / Slight 3/4)</th><th class="c" style="width:10%">Status</th><th style="width:16%">Target Path</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="chk">☐</td><td><strong>Solar Array</strong> (<code>solar_array</code>)</td><td class="dims">48 × 48</td><td class="c">44×44</td><td>Angled blue photovoltaic panels on alloy frame</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>buildings/solar_array.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Ore Extractor</strong> (<code>ore_extractor</code>)</td><td class="dims">48 × 48</td><td class="c">44×44</td><td>Orange industrial drill rig + hopper (opt. 2-frame bob)</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>buildings/ore_extractor.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Fuel Refinery</strong> (<code>fuel_refinery</code>)</td><td class="dims">48 × 48</td><td class="c">44×44</td><td>Emerald chemical tanks, manifold pipes &amp; flare vent</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>buildings/fuel_refinery.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Storage Silo</strong> (<code>storage_silo</code>)</td><td class="dims">48 × 48</td><td class="c">44×44</td><td>Quad yellow/steel cylindrical ore silos</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>buildings/storage_silo.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Orbital Warp Relay</strong></td><td class="dims">48 × 48</td><td class="c">44×44</td><td>Violet/cyan parabolic telemetry spire</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>buildings/warp_relay.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Shield Dome</strong> (<code>shield_dome</code>)</td><td class="dims">48 × 48</td><td class="c">44×44</td><td>Cyan dome generator pedestal (energy field stays shader)</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>buildings/shield_dome.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Defense Turret</strong> (2 Layers)</td><td class="dims">48 × 48</td><td class="c">44×44</td><td><code>base.png</code> (static) + <code>barrel.png</code> (rotates +X right!)</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>buildings/defense_turret_*.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Wild FOB Landing Pad</strong></td><td class="dims">64 × 64</td><td class="c">56×56</td><td>Octagonal pad w/ teal H-markings &amp; corner beacons</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>buildings/fob_pad.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Planetary Survey Beacon</strong></td><td class="dims">48 × 48</td><td class="c">44×44</td><td>Tripod telemetry mast + cyan radar sweep bar</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>buildings/survey_beacon.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Ground Fabricator</strong></td><td class="dims">48 × 48</td><td class="c">44×44</td><td>Violet prefab assembly pad + gantry cranes + terminal</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>buildings/ground_fabricator.png</code></td></tr>
+    </tbody>
+  </table>
+
+  <h3>Table F: On-Foot Character, Vehicles &amp; Surface / Cave POIs (14 Assets)</h3>
+  <table>
+    <thead>
+      <tr><th class="chk">✓</th><th style="width:22%">Object / ID</th><th class="c" style="width:11%">Procreate W×H</th><th class="c" style="width:9%">In-Game</th><th style="width:30%">View &amp; Animation Notes</th><th class="c" style="width:10%">Status</th><th style="width:16%">Target Path</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="chk">☐</td><td><strong>Explorer Astronaut</strong></td><td class="dims">48 × 64</td><td class="c">26×35</td><td>3/4 profile +X; <strong>3–3.5 heads articulated multi-layer rig</strong> (360° aimed blaster arm + future upgradeable armor!)</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>world/astronaut/*.png</code></td></tr>
+      <tr><td class="chk">☑</td><td><strong>Zephyr Chase Skiff</strong></td><td class="dims">50 × 30</td><td class="c">64×38</td><td>Top-down +X; <strong>5-layer Procreate V1 done</strong> (<code>SkiffRenderer</code>, walkable coasting flatboat + <code>Sand Frontier</code> livery)</td><td class="c"><span class="st st-done">DRAWN V1</span></td><td><code>vehicles/zephyr_chase/*.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Solo Surface Speeder</strong> <em>(Future)</em></td><td class="dims">48 × 32</td><td class="c">42×26</td><td>Top-down +X; nimble 1-person recon bike (tight arcade handling, separate from coasting Skiff)</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>vehicles/surface_speeder.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Colony Command Terminal</strong></td><td class="dims">32 × 32</td><td class="c">28×28</td><td>Top-down/3/4; glowing cyan outpost hub console</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>world/colony_terminal.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Cave Entrance Shaft</strong></td><td class="dims">64 × 64</td><td class="c">56×56</td><td>Rocky subterranean fissure w/ lit entry beacon</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>world/cave_entrance.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Ancient Monolith Relic</strong></td><td class="dims">48 × 64</td><td class="c">44×56</td><td>3/4 upright obsidian obelisk w/ violet runes</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>world/monolith.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Signal Triangulation Tower</strong></td><td class="dims">48 × 64</td><td class="c">44×56</td><td>3/4 upright weathered comm-spire + amber light</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>world/signal_tower.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Apex Downed Ship Wreck</strong></td><td class="dims">96 × 64</td><td class="c">84×56</td><td>Crashed derelict hull guarded by Toxic Hulk boss</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>world/downed_wreck.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Wild Iron Outcrop</strong></td><td class="dims">32 × 32</td><td class="c">28×28</td><td>Rust-grey metallic boulder deposit</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>world/outcrop_iron.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Wild Titanium Outcrop</strong></td><td class="dims">32 × 32</td><td class="c">28×28</td><td>Pale steel-blue angular ore cluster</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>world/outcrop_titanium.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Wild Crystal Outcrop</strong></td><td class="dims">32 × 32</td><td class="c">28×28</td><td>Glowing violet/magenta crystal spires</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>world/outcrop_crystal.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Cave Ore / Crystal Vein</strong></td><td class="dims">32 × 32</td><td class="c">32×32</td><td>Wall-embedded glowing vein (Fe / Ti / Cry variants)</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>world/cave_vein.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Cave Ancient Ruins Altar</strong></td><td class="dims">48 × 48</td><td class="c">40×40</td><td>Alien pedestal holding Quantum Cores &amp; relics</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>world/cave_ruin.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Cracked Drillable Wall</strong></td><td class="dims">48 × 48</td><td class="c">44×44</td><td>Fractured cliff seam signaling Pulse Drill <code>[X]</code></td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>world/drillable_wall.png</code></td></tr>
+    </tbody>
+  </table>
+
+  <!-- ==================== PAGE 4 ==================== -->
+  <div class="page-break"></div>
+
+  <h3>Table G: Planetary Fauna &amp; Apex Bosses (11 Assets — Side / 3/4 Profile Facing +X)</h3>
+  <table>
+    <thead>
+      <tr><th class="chk">✓</th><th style="width:20%">Species / ID</th><th style="width:11%">Biome</th><th style="width:10%">Archetype</th><th class="c" style="width:11%">Procreate W×H</th><th style="width:22%">Visual Notes</th><th class="c" style="width:10%">Status</th><th style="width:14%">Target Path</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="chk">☐</td><td><strong>Sand Stalker</strong></td><td>Rocky</td><td>Skitter</td><td class="dims">32 × 32</td><td>Fast ochre arachnid-lizard</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>enemies/sand_stalker.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Canyon Goliath</strong></td><td>Rocky</td><td>Charger</td><td class="dims">48 × 48</td><td>Heavy rust-plated charging beast</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>enemies/canyon_goliath.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Thorn Strider</strong></td><td>Lush</td><td>Skitter</td><td class="dims">32 × 32</td><td>Emerald barbed mantis/hopper</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>enemies/thorn_strider.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Spore Spitter</strong></td><td>Lush</td><td>Spitter</td><td class="dims">40 × 40</td><td>Bulbous lime acid plant-crawler</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>enemies/spore_spitter.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Frost Crawler</strong></td><td>Ice</td><td>Skitter</td><td class="dims">32 × 32</td><td>Pale cyan chitinous ice-crab</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>enemies/frost_crawler.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Cryo Mite</strong></td><td>Ice</td><td>Spitter</td><td class="dims">40 × 40</td><td>Translucent frost-blue spitter</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>enemies/cryo_mite.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Cinder Beetle</strong></td><td>Volcanic</td><td>Charger</td><td class="dims">48 × 48</td><td>Magma-cracked obsidian beetle</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>enemies/cinder_beetle.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Pyro Wyrm</strong></td><td>Volcanic</td><td>Spitter</td><td class="dims">48 × 40</td><td>Coiled amber/lava serpent</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>enemies/pyro_wyrm.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Prism Beetle</strong></td><td>Crystal</td><td>Skitter</td><td class="dims">32 × 32</td><td>Faceted amethyst crystal scarab</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>enemies/prism_beetle.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Resonance Sentinel</strong></td><td>Crystal</td><td>Guardian</td><td class="dims">48 × 48</td><td>Floating pink/violet construct</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>enemies/resonance_sentinel.png</code></td></tr>
+      <tr><td class="chk">☑</td><td><strong>Toxic Hulk</strong> (Boss)</td><td>Apex Lair</td><td>Boss</td><td class="dims">128 × 96</td><td><strong>26-layer articulated rig done!</strong></td><td class="c"><span class="st st-done">DRAWN V1</span></td><td><code>enemies/toxic_hulk/*.png</code></td></tr>
+    </tbody>
+  </table>
+
+  <h3>Table H: Space Environment Props &amp; Salvage (8 Assets)</h3>
+  <table>
+    <thead>
+      <tr><th class="chk">✓</th><th style="width:24%">Object / ID</th><th class="c" style="width:14%">Procreate W×H</th><th class="c" style="width:10%">In-Game</th><th style="width:26%">Visual Notes</th><th class="c" style="width:9%">Status</th><th style="width:15%">Target Path</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="chk">☐</td><td><strong>Iron Asteroids</strong> (S/M/L)</td><td class="dims">32 / 48 / 64 sq</td><td class="c">24–56 px</td><td>Cratered grey/rust rocky chunks (3 variants)</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>space/asteroid_iron_1..3.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Titanium Asteroids</strong> (S/M/L)</td><td class="dims">32 / 48 / 64 sq</td><td class="c">24–56 px</td><td>Angular pale steel-blue veined rock (3 variants)</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>space/asteroid_ti_1..3.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Crystal Asteroids</strong> (S/M/L)</td><td class="dims">32 / 48 / 64 sq</td><td class="c">24–56 px</td><td>Dark rock pierced by glowing violet shards</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>space/asteroid_cry_1..3.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Warp Beacon</strong></td><td class="dims">32 × 32</td><td class="c">22×22</td><td>Compact cyan/gold tri-antenna orbital buoy</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>space/warp_beacon.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Salvage Wreck (Scout)</strong></td><td class="dims">48 × 32</td><td class="c">38×26</td><td>Broken blackened scout hull w/ sparks</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>space/wreck_scout.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Salvage Wreck (Freighter)</strong></td><td class="dims">64 × 48</td><td class="c">52×36</td><td>Cracked hauler midsection + exposed ribs</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>space/wreck_freighter.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Salvage Wreck (Warship)</strong></td><td class="dims">80 × 48</td><td class="c">64×38</td><td>Shattered frontier frigate hull</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>space/wreck_warship.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Towable Salvage Pod</strong></td><td class="dims">24 × 24</td><td class="c">18×18</td><td>Hexagonal glowing yellow/cyan recovery pod</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>space/salvage_pod.png</code></td></tr>
+    </tbody>
+  </table>
+
+  <h3>Table I: Inventory, Cargo Manifest &amp; HUD Item Icons (12 Assets — All 32×32 px)</h3>
+  <table>
+    <thead>
+      <tr><th class="chk">✓</th><th style="width:23%">Icon / Item ID</th><th class="c" style="width:10%">Canvas</th><th style="width:14%">Palette</th><th style="width:28%">Visual Notes</th><th class="c" style="width:9%">Status</th><th style="width:14%">Target Path</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="chk">☐</td><td><strong>Iron Ore</strong> (<code>iron</code>)</td><td class="dims">32 × 32</td><td>Rust / Steel</td><td>Chunky raw metallic iron nugget</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>icons/ore_iron.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Titanium Ore</strong> (<code>titanium</code>)</td><td class="dims">32 × 32</td><td>Pale Blue</td><td>Angular silvery titanium shard/ingot</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>icons/ore_titanium.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Crystal Ore</strong> (<code>crystal</code>)</td><td class="dims">32 × 32</td><td>Neon Violet</td><td>Glowing faceted crystal cluster</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>icons/ore_crystal.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Quantum Core</strong> (<code>quantum_core</code>)</td><td class="dims">32 × 32</td><td>Violet / Cyan</td><td>Suspended energy orb in dark geometric cage</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>icons/item_quantum_core.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Station Core Kit</strong></td><td class="dims">32 × 32</td><td>Cyan / White</td><td>Compact folded core crate w/ holo-seal</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>icons/item_station_core_kit.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Station Frame Kit</strong></td><td class="dims">32 × 32</td><td>Emerald</td><td>Bundled modular orbital truss crate</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>icons/item_station_module_kit.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Capship Blueprint Frag</strong></td><td class="dims">32 × 32</td><td>Violet / Gold</td><td>Glowing schematic data-chip piece</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>icons/item_capship_bp.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Vexari Blueprint</strong></td><td class="dims">32 × 32</td><td>Crimson</td><td>Alien overdrive tech schematic chip</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>icons/bp_vexari.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Kethril Blueprint</strong></td><td class="dims">32 × 32</td><td>Violet / Cyan</td><td>Alien phase-shield schematic chip</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>icons/bp_kethril.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Aurelian Blueprint</strong></td><td class="dims">32 × 32</td><td>Gold</td><td>Alien siege-rail schematic chip</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>icons/bp_aurelian.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Fuel Cell</strong></td><td class="dims">32 × 32</td><td>Cyan / Green</td><td>Pressurized plasma fuel cylinder</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>icons/fuel_cell.png</code></td></tr>
+      <tr><td class="chk">☐</td><td><strong>Frontier Credits (Cr)</strong></td><td class="dims">32 × 32</td><td>Gold</td><td>Crisp hexagonal credit chit</td><td class="c"><span class="st st-proc">REPLACE</span></td><td><code>icons/credits.png</code></td></tr>
+    </tbody>
+  </table>
+
+  <!-- ==================== PART 3: SUIT ARCHETYPES & TECH-CASTING ==================== -->
+  <div class="page-break"></div>
+  <h2>Part 3: Suit Archetypes &amp; Tech-Casting (Future RPG Loadouts)</h2>
+  <div class="callout">
+    <strong>Design Pillar — Clarke's Third Law ("Sufficiently Advanced Tech Feels Like Magic"):</strong>
+    Instead of fantasy magic/melee classes, player builds come from <strong>swappable Suit Rig Archetypes</strong> powered by Quantum Cores, Kethril Phase Matrices, Verlet gravity manipulators, and hard-light emitters — zero permanent lock-in, layered directly onto the shared <code>48 × 64</code> articulated astronaut rig (<code>Joints.png</code> + <code>Armor_Markers.png</code> 1-pixel marker sockets).
+  </div>
+  <table>
+    <thead>
+      <tr><th style="width:20%">Archetype / Build</th><th style="width:28%">Visual Silhouette &amp; Armor Style</th><th style="width:16%">Core Role</th><th style="width:36%">Signature Tech-Casting Kit</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Phase-Scribe / Conduit</strong><br><em>(Tech-Warlock)</em></td>
+        <td>Hooded desert/void <strong>dust cloak &amp; poncho</strong> over cobalt-visor exo-frame + floating Kethril holo-prism</td>
+        <td>Mid-Range Beam &amp; Field Controller <em>(Destiny Warlock feel)</em></td>
+        <td><strong>(1) Arc/Phase Beam</strong> (channeled forking beam); <strong>(2) Verlet Singularity Well</strong> (gravity pull + projectile bend); <strong>(3) Personal Blink-Step</strong> (phase-dash afterimage).</td>
+      </tr>
+      <tr>
+        <td><strong>Kinetic-Templar / Arc-Blade</strong><br><em>(Tech Spellsword)</em></td>
+        <td><strong>Over-teched exo-armor</strong> — bolted ceramic plates, glowing forearm capacitor coils, hard-light glaive/gauntlets</td>
+        <td>Close-Quarters Bruiser &amp; Breacher</td>
+        <td><strong>(1) Hard-Light Cleave</strong> (sweeping plasma-blade arc); <strong>(2) Aegis Pulse Parry</strong> (reflective hard-light shield); <strong>(3) EVA Thruster-Slam</strong> (jet dash + kinetic shockwave).</td>
+      </tr>
+      <tr>
+        <td><strong>Frontier Artificer / Scout</strong><br><em>(Classic Explorer)</em></td>
+        <td>Classic <strong>armored EVA flight suit</strong> + twin-pod modular utility backpack &amp; visor optics</td>
+        <td>Ranged Marksman &amp; Tactical Support</td>
+        <td><strong>(1) Pulse/Scatter Mastery</strong> (overcharged blaster cycling); <strong>(2) Pocket Hover-Drone</strong> (deployable flanker/turret); <strong>(3) Bio-Scan Weakpoint Mark</strong> (squad crit boost).</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="callout">
+    <strong>Rig, Verlet Cloth, Phase-Matter Table &amp; Dark Miasma Lore (<code>48 × 64</code> px):</strong> Base limbs pivot on 1-pixel RGB dots in <code>Joints.png</code>; cloaks, shoulder plates, forearm emitters, and backpack pods snap to 1-pixel markers in <code>Armor_Markers.png</code> (expandable class roster + 3-node <strong>Verlet cloak cloth</strong> + 2-layer <code>Frame + White Mask</code> hard-light shaders). A physical <strong>Phase-Matter Synthesis Table</strong> (Station / Outpost / Capship) lets Scribes program their floating <strong>Kethril Cube</strong> across <strong>Dark Energy</strong> (beams, arc forks, shield siphon, Blink-Step) and <strong>Dark Matter</strong> (mass-spikes, Verlet singularities, matter-armor, heavy Grav-Slams) — unlocking both ranged controllers and close-quarters <strong>Blink-Step + Grav-Slam</strong> brute-force builds. Ties directly into future <strong>Dark Miasma Regions</strong> (pierced via the <strong>Citadel Lightbar <code>[K]</code></strong>), inhabited by alien orders wielding phase-casting, hard-light, and pure-melee styles that players fight, study, and reverse-engineer as Far Meridian's core story arc.
+  </div>
+
+  <div class="callout">
+    <strong>3-Tier Living Base Vision &amp; Late-Stage 32-Bit UI / Language Overhaul:</strong>
+    <ul>
+      <li><strong>Planetary Compound (Expedition Staging Hub):</strong> Built around rare resources, deep caves &amp; Dark Miasma pockets — solo/alliance home bases where players gear up, tune Phase-Cubes, swap rigs, and stage expeditions (never "set &amp; forget").</li>
+      <li><strong>Orbital Station &amp; Capship Internals:</strong> Rewarding, balanced interior customization &amp; expanded RPG/sandbox inventory — meaningful to maximize without prohibitive grind or passive stat-box neglect.</li>
+      <li><strong>Late-Stage UI &amp; Friendly Language Pass:</strong> Current sim jargon (<code>BURN_BABY_BURN</code>, <code>PDI</code>, <code>L-PTS</code>) and flat HUD panels are temporary scaffolding; once the 32-bit 9-slice UI kit, segmented bars &amp; <code>16×16</code> pixel icons are locked in, perform one unified visual + plain-English UX overhaul.</li>
+    </ul>
+  </div>
+
+  <!-- ==================== PART 4: SERVER AUTHORITY ROADMAP ==================== -->
+  <h2>Part 4: Pre-Public-Multiplayer Server-Authority Roadmap</h2>
+  <div class="callout">
+    <strong>Core Rule ("Never Trust Client Files"):</strong> Local saves (<code>profiles/*.json</code>) and <code>client/data/*.json</code> are always editable; public multiplayer security lives at the <strong>Live Universe Server trust boundary</strong> (no wasted effort on client DRM).
+    <ul>
+      <li><strong>Shipped Now — Quick Win #1 (Opaque <code>session_token</code> Auth):</strong> <code>POST /api/auth/session</code> mints 32-byte tokens stored SHA-256 hashed in SQLite; <code>Authorization: Bearer</code> + WS <code>join</code> lock token-bound pilots against impersonation (<code>401</code>), with <code>STRICT_AUTH=1</code> for public hosts.</li>
+      <li><strong>Shipped Now — Quick Win #2 (SHA-256 Catalog Digest):</strong> LF-normalized SHA-256 across all 19 gameplay <code>client/data/*.json</code> catalogs checked via <code>X-Catalog-Digest</code> + WS <code>join</code> (<code>426 Upgrade Required</code> on tampered/outdated catalogs, plus <code>STRICT_CATALOG=1</code>).</li>
+      <li><strong>Day-1 Rule for RPG Classes &amp; Phase-Cube Crafting:</strong> Keep all new class/cube/gear progression strictly server-authoritative via <code>tx_id</code> intent endpoints (never client-writable profile blobs).</li>
+      <li><strong>5-Stage Pre-Public Migration:</strong> (1) <code>GET</code>-first online login → (2) Authoritative trade/craft/charter ledger → (3) Server-enforced build &amp; Capship costs → (4) WS movement/harvest envelopes → (5) Server-validated PvP &amp; on-demand room AI.</li>
+    </ul>
+  </div>
+
+  <!-- ==================== PART 5 / RETROID ==================== -->
+  <h2>Part 5: Retroid Pocket 6 / ROCKNIX (Linux ARM64) Testing Checklist</h2>
+  <ul class="checklist">
+    <li>☑ <strong>1. Copy Port to SD Card:</strong> Automated via 1-command SSH deploy (<code>deploy_rocknix.cmd</code>) into <code>/storage/roms/ports/</code>.</li>
+    <li>☑ <strong>2. Launch from EmulationStation:</strong> Verified launching cleanly from Ports via native Wayland + Turnip Vulkan 1.4.</li>
+    <li>☑ <strong>3. GPU / Renderer Verification:</strong> Verified smooth flight &amp; Toxic Hulk combat with frustum culling + Vulkan 1.4.</li>
+    <li>☑ <strong>4. Physical Gamepad Verification:</strong> Verified left-stick flight/walk, scatter blaster combat, and zero-<code>RB</code> layout.</li>
+    <li>☑ <strong>5. Live Universe Server Link:</strong> Verified live connection over LAN/Tailscale on port <code>8787</code>.</li>
+    <li>☑ <strong>6. 16:9 Handheld HUD Scale, Chords &amp; Log Capture Pass:</strong> Viewport-clamped HUD/modals, Apollo Descent controller chords, Switch/Nintendo button mapping, and <code>--log-file</code> log capture shipped in Track D.</li>
+  </ul>
+
+  <div class="footer-note">
+    <span><strong>Far Meridian Art Tally:</strong> 103 Total Assets • 5 Hand-Drawn V1 Done • 1 AI Hull to Replace • 97 Procedural/Placeholder to Replace</span>
+    <span>Updated 2026-12-20 • Ready for Print (Ctrl+P)</span>
+  </div>
+</div>
+
+</body>
+</html>

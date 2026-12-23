@@ -1,0 +1,311 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scenes/main.gd" id="1_main"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_main")
+
+[node name="QuickBarLayer" type="CanvasLayer" parent="."]
+layer = 15
+visible = false
+
+[node name="QuickBar" type="HBoxContainer" parent="QuickBarLayer"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -206.0
+offset_top = 12.0
+offset_right = 206.0
+offset_bottom = 38.0
+grow_horizontal = 2
+theme_override_constants/separation = 4
+
+[node name="BtnQuickHelp" type="Button" parent="QuickBarLayer/QuickBar"]
+layout_mode = 2
+focus_mode = 0
+text = "?"
+
+[node name="BtnQuickCRT" type="Button" parent="QuickBarLayer/QuickBar"]
+layout_mode = 2
+focus_mode = 0
+text = "CRT"
+
+[node name="BtnQuickSFX" type="Button" parent="QuickBarLayer/QuickBar"]
+layout_mode = 2
+focus_mode = 0
+text = "SFX"
+
+[node name="BtnQuickBGM" type="Button" parent="QuickBarLayer/QuickBar"]
+layout_mode = 2
+focus_mode = 0
+text = "BGM"
+
+[node name="BtnQuickFull" type="Button" parent="QuickBarLayer/QuickBar"]
+layout_mode = 2
+focus_mode = 0
+text = "⛶"
+
+[node name="BtnQuickRename" type="Button" parent="QuickBarLayer/QuickBar"]
+layout_mode = 2
+focus_mode = 0
+text = "NAME [N]"
+
+[node name="BtnQuickSave" type="Button" parent="QuickBarLayer/QuickBar"]
+layout_mode = 2
+focus_mode = 0
+text = "SAVE"
+
+[node name="BtnQuickMenu" type="Button" parent="QuickBarLayer/QuickBar"]
+layout_mode = 2
+focus_mode = 0
+text = "MENU"
+
+[node name="ProfileLayer" type="CanvasLayer" parent="."]
+layer = 20
+
+[node name="Dimmer" type="ColorRect" parent="ProfileLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.015, 0.02, 0.045, 0.84)
+
+[node name="ProfilePanel" type="PanelContainer" parent="ProfileLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -315.0
+offset_top = -286.0
+offset_right = 315.0
+offset_bottom = 286.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="ProfileLayer/ProfilePanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 14
+
+[node name="VBox" type="VBoxContainer" parent="ProfileLayer/ProfilePanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="TitleLabel" type="Label" parent="ProfileLayer/ProfilePanel/Margin/VBox"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "FAR MERIDIAN — PILOT PROFILE"
+
+[node name="SummaryLabel" type="Label" parent="ProfileLayer/ProfilePanel/Margin/VBox"]
+layout_mode = 2
+text = "Pilot Status"
+
+[node name="SlotsRow" type="HBoxContainer" parent="ProfileLayer/ProfilePanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SlotsLbl" type="Label" parent="ProfileLayer/ProfilePanel/Margin/VBox/SlotsRow"]
+layout_mode = 2
+text = "SAVED PILOTS:"
+
+[node name="ProfileSelect" type="OptionButton" parent="ProfileLayer/ProfilePanel/Margin/VBox/SlotsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BtnLoadSlot" type="Button" parent="ProfileLayer/ProfilePanel/Margin/VBox/SlotsRow"]
+layout_mode = 2
+text = "LOAD / SWITCH"
+
+[node name="CallsignRow" type="HBoxContainer" parent="ProfileLayer/ProfilePanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CallsignLbl" type="Label" parent="ProfileLayer/ProfilePanel/Margin/VBox/CallsignRow"]
+layout_mode = 2
+text = "CALLSIGN:"
+
+[node name="CallsignEdit" type="LineEdit" parent="ProfileLayer/ProfilePanel/Margin/VBox/CallsignRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+max_length = 24
+placeholder_text = "Enter Pilot Callsign..."
+
+[node name="ServerRow" type="HBoxContainer" parent="ProfileLayer/ProfilePanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ServerLbl" type="Label" parent="ProfileLayer/ProfilePanel/Margin/VBox/ServerRow"]
+layout_mode = 2
+text = "SERVER:"
+
+[node name="ServerEdit" type="LineEdit" parent="ProfileLayer/ProfilePanel/Margin/VBox/ServerRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+max_length = 128
+placeholder_text = "http://127.0.0.1:8787 or https://your-vps.fly.dev"
+
+[node name="BtnConnect" type="Button" parent="ProfileLayer/ProfilePanel/Margin/VBox/ServerRow"]
+layout_mode = 2
+text = "CONNECT"
+
+[node name="BtnLaunch" type="Button" parent="ProfileLayer/ProfilePanel/Margin/VBox"]
+layout_mode = 2
+text = "LAUNCH INTO ORBIT [ENTER]"
+
+[node name="BtnMode" type="Button" parent="ProfileLayer/ProfilePanel/Margin/VBox"]
+layout_mode = 2
+text = "MODE: SANDBOX (ALL SHIPS UNLOCKED)"
+
+[node name="ActionRow" type="HBoxContainer" parent="ProfileLayer/ProfilePanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BtnSave" type="Button" parent="ProfileLayer/ProfilePanel/Margin/VBox/ActionRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "SAVE PROFILE [F2]"
+
+[node name="BtnReset" type="Button" parent="ProfileLayer/ProfilePanel/Margin/VBox/ActionRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "NEW PILOT (RESET)"
+
+[node name="BtnSaveExit" type="Button" parent="ProfileLayer/ProfilePanel/Margin/VBox"]
+layout_mode = 2
+text = "SAVE & EXIT GAME"
+
+[node name="RenameLayer" type="CanvasLayer" parent="."]
+layer = 25
+visible = false
+
+[node name="RenameDimmer" type="ColorRect" parent="RenameLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.015, 0.02, 0.045, 0.72)
+
+[node name="RenamePanel" type="PanelContainer" parent="RenameLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -255.0
+offset_top = -115.0
+offset_right = 255.0
+offset_bottom = 115.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="RenameLayer/RenamePanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 14
+
+[node name="VBox" type="VBoxContainer" parent="RenameLayer/RenamePanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="RenameTitle" type="Label" parent="RenameLayer/RenamePanel/Margin/VBox"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "RENAME DISCOVERY"
+
+[node name="BtnRenameScope" type="Button" parent="RenameLayer/RenamePanel/Margin/VBox"]
+visible = false
+layout_mode = 2
+text = "SWITCH TARGET: STAR SYSTEM"
+
+[node name="RenameHint" type="Label" parent="RenameLayer/RenamePanel/Margin/VBox"]
+layout_mode = 2
+text = "Enter new name (leave blank to restore procedural name):"
+
+[node name="RenameEdit" type="LineEdit" parent="RenameLayer/RenamePanel/Margin/VBox"]
+layout_mode = 2
+max_length = 28
+placeholder_text = "Enter custom name..."
+
+[node name="BtnRow" type="HBoxContainer" parent="RenameLayer/RenamePanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BtnRenameConfirm" type="Button" parent="RenameLayer/RenamePanel/Margin/VBox/BtnRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "SAVE NAME [ENTER]"
+
+[node name="BtnRenameCancel" type="Button" parent="RenameLayer/RenamePanel/Margin/VBox/BtnRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "CANCEL [ESC]"
+
+[node name="HelpLayer" type="CanvasLayer" parent="."]
+layer = 24
+visible = false
+
+[node name="HelpDimmer" type="ColorRect" parent="HelpLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.015, 0.02, 0.045, 0.72)
+
+[node name="HelpPanel" type="PanelContainer" parent="HelpLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -310.0
+offset_top = -185.0
+offset_right = 310.0
+offset_bottom = 185.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="HelpLayer/HelpPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 14
+
+[node name="VBox" type="VBoxContainer" parent="HelpLayer/HelpPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HelpTitle" type="Label" parent="HelpLayer/HelpPanel/Margin/VBox"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "QUICK REFERENCE  [? / F1]"
+
+[node name="HelpBody" type="Label" parent="HelpLayer/HelpPanel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Controls"
+
+[node name="BtnHelpClose" type="Button" parent="HelpLayer/HelpPanel/Margin/VBox"]
+layout_mode = 2
+text = "CLOSE [ESC / ?]"
+
+[node name="CRTLayer" type="CanvasLayer" parent="."]
+layer = 40
+visible = false
+
+[node name="CRTRect" type="ColorRect" parent="CRTLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)

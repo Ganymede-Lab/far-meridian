@@ -1,0 +1,43 @@
+{
+  "starting_credits": 120,
+  "starting_ship_class": "carrier",
+  "starting_inventory": {
+    "iron": 14,
+    "titanium": 4,
+    "crystal": 2
+  },
+  "starting_carrier_vault": {
+    "iron": 24,
+    "titanium": 8,
+    "crystal": 4
+  },
+  "starting_ship_fuels": {
+    "explorer": 120.0,
+    "miner": 165.0,
+    "hauler": 360.0,
+    "interceptor": 130.0
+  },
+  "starting_ship_hulls": {
+    "explorer": 100.0,
+    "miner": 135.0,
+    "hauler": 190.0,
+    "interceptor": 115.0
+  },
+  "starting_carrier_fuel": 540.0,
+  "starting_carrier_hull": 420.0,
+  "starting_unlocked_ships": {
+    "explorer": true,
+    "miner": true,
+    "hauler": false,
+    "interceptor": false,
+    "carrier": true
+  },
+  "cargo_bonus_per_level": 0.35,
+  "cargo_max_level": 3,
+  "warp_bonus_per_level": 0.25,
+  "warp_max_level": 3,
+  "hull_patch_ship_heal": 60.0,
+  "hull_patch_carrier_heal": 120.0,
+  "salvage_refund_ratio": 0.5,
+  "autosave_interval_sec": 25.0
+}

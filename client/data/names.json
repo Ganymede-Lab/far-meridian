@@ -1,0 +1,33 @@
+{
+  "onsets": [
+    "Ae", "Al", "Ar", "Au", "Be", "Ca", "Ce", "Cy", "Da", "De", "Dr", "El", "Eo", "Er",
+    "Fa", "Fe", "Ga", "He", "Hy", "Ia", "Il", "Io", "Ir", "Ja", "Ka", "Ke", "Kh", "Kr",
+    "Ky", "La", "Le", "Ly", "Ma", "Me", "Mi", "My", "Na", "Ne", "Ny", "Ob", "Ol", "Om",
+    "Op", "Or", "Ox", "Pa", "Pe", "Ph", "Qu", "Ra", "Re", "Rh", "Ri", "Sa", "Se", "Sh",
+    "So", "Sy", "Ta", "Te", "Th", "To", "Ty", "Ul", "Um", "Ur", "Va", "Ve", "Vi", "Vo",
+    "Vy", "Wy", "Xa", "Xe", "Xy", "Ya", "Ym", "Za", "Ze", "Zo", "Zy"
+  ],
+  "mids": [
+    "ba", "ca", "da", "do", "fa", "ga", "ha", "ka", "ko", "la", "le", "li", "lo", "lu",
+    "ma", "me", "mi", "mo", "na", "ne", "ni", "no", "nu", "pa", "ra", "re", "ri", "ro",
+    "ru", "sa", "se", "si", "so", "ta", "te", "ti", "to", "va", "ve", "vi", "vo", "xa",
+    "za", "ze", "zi", "zo", "l'", "n'", "r'", "t'", "v'"
+  ],
+  "codas": [
+    "a", "ae", "al", "an", "ar", "as", "ax", "ea", "el", "en", "er", "es", "ex", "ia",
+    "il", "in", "ion", "ir", "is", "ix", "oa", "on", "or", "os", "ox", "ra", "ris", "ron",
+    "sa", "sis", "ta", "th", "tis", "tor", "um", "un", "ur", "us", "ux", "va", "vex", "vor",
+    "ys", "yx", "za", "zor"
+  ],
+  "system_tags": [
+    "Prime", "Major", "Minor", "Alpha", "Beta", "Gamma", "Delta", "Epsilon",
+    "Sigma", "Omega", "II", "III", "IV", "V", "VI", "VII", "IX", "XI", "XIV"
+  ],
+  "planet_suffixes": [
+    "Prime", "Minor", "Major", "Alpha", "Beta", "Gamma", "Delta", "Omega",
+    "IV", "V", "VI", "VII", "IX", "XII", "XIV", "XV", "3", "7", "9", "12", "42", "88"
+  ],
+  "moon_suffixes": [
+    "a", "b", "c", "Minor", "Sub", "II", "III", "IV", "b-7", "c-4"
+  ]
+}

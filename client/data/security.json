@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "zone_radii": {
+    "core_max_ly": 2.5,
+    "low_sec_max_ly": 5.5
+  },
+  "station_security_boost_per_point": 0.045,
+  "station_security_max_boost": 0.45,
+  "player_monitored_threshold": 6,
+  "ram_grief_min_rel_speed": 135.0,
+  "civic_donation_cost_credits": 150,
+  "civic_donation_standing_gain": 12,
+  "sos_rescue_standing_gain": 8,
+  "zones": {
+    "core_monitored": {
+      "id": "core_monitored",
+      "label": "CORE MONITORED",
+      "short": "CORE",
+      "color": "#4ce8b4",
+      "pvp_allowed": false,
+      "patrol_enforced": true,
+      "desc": "Meridian Core Government space. Weapons safety active; aggression or ram-griefing triggers immediate bounties & patrol response."
+    },
+    "low_sec": {
+      "id": "low_sec",
+      "label": "LOW-SEC PATROLLED",
+      "short": "LOW-SEC",
+      "color": "#f5b841",
+      "pvp_allowed": true,
+      "patrol_enforced": true,
+      "desc": "Contested patrolled frontier. Station Security Spires log attacks, issue bounties, and fire defensive interceptors."
+    },
+    "frontier_lawless": {
+      "id": "frontier_lawless",
+      "label": "LAWLESS FRONTIER",
+      "short": "FRONTIER",
+      "color": "#f25767",
+      "pvp_allowed": true,
+      "patrol_enforced": false,
+      "desc": "Unmonitored deep frontier. Open PvP & rich ore yields — build Station Security Spires to claim & monitor your home sector."
+    }
+  },
+  "standing_tiers": [
+    { "id": "vanguard", "label": "VANGUARD", "min": 60, "max": 100, "color": "#4ce8b4", "trade_bonus_pct": 0.08 },
+    { "id": "trusted", "label": "TRUSTED", "min": 20, "max": 59, "color": "#52e0ff", "trade_bonus_pct": 0.04 },
+    { "id": "neutral", "label": "NEUTRAL", "min": -19, "max": 19, "color": "#c8d9eb", "trade_bonus_pct": 0.0 },
+    { "id": "suspect", "label": "SUSPECT", "min": -59, "max": -20, "color": "#f5b841", "trade_bonus_pct": -0.05 },
+    { "id": "outlaw", "label": "OUTLAW", "min": -100, "max": -60, "color": "#ff4d5a", "trade_bonus_pct": -0.15 }
+  ],
+  "incident_rules": {
+    "unprovoked_attack": {
+      "label": "Unprovoked Weapon Fire",
+      "standing_delta": -18,
+      "bounty_add": 350,
+      "criminal_sec": 180
+    },
+    "station_assault": {
+      "label": "Station Assault",
+      "standing_delta": -28,
+      "bounty_add": 650,
+      "criminal_sec": 300
+    },
+    "ram_grief": {
+      "label": "High-Speed Ram-Griefing",
+      "standing_delta": -12,
+      "bounty_add": 220,
+      "criminal_sec": 120
+    },
+    "war_loss_penalty": {
+      "label": "Aggressive War Defeat Penalty",
+      "standing_delta": -22,
+      "bounty_add": 500,
+      "criminal_sec": 240
+    }
+  }
+}

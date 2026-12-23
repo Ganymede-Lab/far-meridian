@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "weapon_order": ["pulse_laser", "railgun", "seeker_missile"],
+  "weapons": {
+    "pulse_laser": {
+      "name": "Twin Pulse Laser",
+      "short": "LASER",
+      "hotkey": "1",
+      "damage": 16.0,
+      "shield_mult": 1.35,
+      "hull_mult": 0.85,
+      "speed": 760.0,
+      "cooldown": 0.22,
+      "range": 620.0,
+      "heat": 3.5,
+      "recoil": 4.0,
+      "knockback": 18.0,
+      "guided": false,
+      "interceptable": false,
+      "color": "#44eeff",
+      "desc": "Rapid thermal pulse bolts. Excels at stripping energy shields with low heat."
+    },
+    "railgun": {
+      "name": "Kinetic Railgun",
+      "short": "RAILGUN",
+      "hotkey": "2",
+      "damage": 38.0,
+      "shield_mult": 0.80,
+      "hull_mult": 1.45,
+      "speed": 1080.0,
+      "cooldown": 0.72,
+      "range": 860.0,
+      "heat": 11.0,
+      "recoil": 42.0,
+      "knockback": 105.0,
+      "guided": false,
+      "interceptable": false,
+      "color": "#ffd24c",
+      "desc": "High-velocity kinetic slug with real Newtonian recoil & heavy hull armor impact."
+    },
+    "seeker_missile": {
+      "name": "Seeker Torpedo",
+      "short": "MISSILE",
+      "hotkey": "3",
+      "damage": 48.0,
+      "shield_mult": 1.0,
+      "hull_mult": 1.30,
+      "speed": 470.0,
+      "turn_rate": 3.6,
+      "cooldown": 1.35,
+      "range": 980.0,
+      "heat": 8.0,
+      "recoil": 12.0,
+      "knockback": 135.0,
+      "guided": true,
+      "interceptable": true,
+      "color": "#ff6e38",
+      "desc": "Guided micro-torpedo tracking locked targets. Interceptable by Point-Defense turrets."
+    }
+  },
+  "point_defense": {
+    "range": 240.0,
+    "cooldown": 0.45,
+    "intercept_chance": 0.92,
+    "color": "#64ffaa"
+  },
+  "shields": {
+    "regen_delay_sec": 3.8,
+    "regen_per_sec": 12.0,
+    "carrier_regen_per_sec": 26.0
+  },
+  "collision": {
+    "safe_rel_speed": 65.0,
+    "damage_per_excess_speed": 0.28,
+    "elasticity": 0.58
+  },
+  "tow_cable": {
+    "max_attach_range": 210.0,
+    "rest_length": 78.0,
+    "max_break_length": 340.0,
+    "spring_k": 14.0,
+    "damping": 3.2
+  },
+  "reinforcement": {
+    "station_base_shield": 500.0,
+    "trigger_ratio": 0.50,
+    "duration_sec": 28800
+  }
+}

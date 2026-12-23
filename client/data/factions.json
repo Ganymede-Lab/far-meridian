@@ -1,0 +1,130 @@
+{
+  "frontier_min_ly": 4.0,
+  "factions": {
+    "vexari": {
+      "id": "vexari",
+      "name": "Vexari Syndicate",
+      "short": "VEXARI",
+      "quadrant": "east",
+      "color": "#ff4a4a",
+      "accent": "#ff9e52",
+      "motto": "Fast crimson raider swarms armed with seeker torpedoes.",
+      "drone_name": "VEXARI RAIDER",
+      "boss_name": "VEXARI DREAD-CORVETTE",
+      "boss_weapon": "seeker_missile",
+      "blueprint_id": "vexari_overdrive",
+      "blueprint_name": "Vexari Overdrive Coil (+10% Thruster Output)"
+    },
+    "kethril": {
+      "id": "kethril",
+      "name": "Kethril Collective",
+      "short": "KETHRIL",
+      "quadrant": "northwest",
+      "color": "#ba6bff",
+      "accent": "#5ce6ff",
+      "motto": "Crystalline hive cruisers with high-capacity phase shields.",
+      "drone_name": "KETHRIL DRONE",
+      "boss_name": "KETHRIL ARCH-CRUISER",
+      "boss_weapon": "pulse_laser",
+      "blueprint_id": "kethril_phase_shield",
+      "blueprint_name": "Kethril Phase Matrix (+15% Ship Shields)"
+    },
+    "aurelian": {
+      "id": "aurelian",
+      "name": "Aurelian Armada",
+      "short": "AURELIAN",
+      "quadrant": "southwest",
+      "color": "#ffbe3b",
+      "accent": "#fff0a8",
+      "motto": "Armored frontier legionnaires fielding heavy kinetic railguns.",
+      "drone_name": "AURELIAN LANCER",
+      "boss_name": "AURELIAN SIEGE FRIGATE",
+      "boss_weapon": "railgun",
+      "blueprint_id": "aurelian_siege_rail",
+      "blueprint_name": "Aurelian Siege Capacitors (+12% Weapon Output)"
+    }
+  },
+  "capship_slots": [
+    { "id": "port_wing", "label": "PORT WING", "ox": -20.0, "oy": -22.0 },
+    { "id": "starboard_wing", "label": "STARBOARD WING", "ox": -20.0, "oy": 22.0 },
+    { "id": "port_aft", "label": "PORT AFT", "ox": -34.0, "oy": -15.0 },
+    { "id": "starboard_aft", "label": "STARBOARD AFT", "ox": -34.0, "oy": 15.0 },
+    { "id": "dorsal_bow", "label": "DORSAL BOW", "ox": 14.0, "oy": -16.0 },
+    { "id": "ventral_bow", "label": "VENTRAL BOW", "ox": 14.0, "oy": 16.0 }
+  ],
+  "capship_modules": {
+    "shield_wing": {
+      "name": "Aegis Shield Wing",
+      "short": "SHIELD WING",
+      "color": "#45d9ff",
+      "cost_iron": 35,
+      "cost_titanium": 18,
+      "cost_crystal": 8,
+      "shield_bonus": 90.0,
+      "shield_regen_bonus": 4.0,
+      "desc": "+90 Sovereign Shield & +4/s Shield Regen"
+    },
+    "rail_battery": {
+      "name": "Broadside Rail Battery",
+      "short": "RAIL BATTERY",
+      "color": "#ff9e42",
+      "cost_iron": 40,
+      "cost_titanium": 22,
+      "cost_crystal": 6,
+      "weapon_mult_bonus": 0.25,
+      "desc": "+25% Sovereign Weapon Output"
+    },
+    "pd_array": {
+      "name": "Point-Defense Array",
+      "short": "PD ARRAY",
+      "color": "#4dff9e",
+      "cost_iron": 28,
+      "cost_titanium": 16,
+      "cost_crystal": 6,
+      "pd_range_bonus": 95.0,
+      "pd_cd_mult": 0.65,
+      "desc": "+95m Point-Defense Range & 35% Faster Intercepts"
+    },
+    "thruster_nacelle": {
+      "name": "Fusion Thruster Nacelle",
+      "short": "THRUSTER POD",
+      "color": "#58a6ff",
+      "cost_iron": 32,
+      "cost_titanium": 20,
+      "cost_crystal": 4,
+      "thrust_mult_bonus": 0.22,
+      "fuel_bonus": 120.0,
+      "desc": "+22% Sovereign Thrust & +120 Fuel Cap"
+    },
+    "cargo_bay": {
+      "name": "Armored Vault Pod",
+      "short": "VAULT POD",
+      "color": "#e8c454",
+      "cost_iron": 45,
+      "cost_titanium": 15,
+      "cost_crystal": 3,
+      "vault_bonus": 350,
+      "hull_bonus": 60.0,
+      "desc": "+350 Vault Capacity & +60 Sovereign Hull"
+    },
+    "refinery_core": {
+      "name": "Mobile Refinery Core",
+      "short": "REFINERY CORE",
+      "color": "#c97bff",
+      "cost_iron": 36,
+      "cost_titanium": 20,
+      "cost_crystal": 10,
+      "fuel_regen_per_sec": 1.6,
+      "hull_regen_per_sec": 1.2,
+      "desc": "Passive +1.6/s Fuel Synth & +1.2/s Hull Mend"
+    }
+  },
+  "capship_module_order": [
+    "shield_wing",
+    "rail_battery",
+    "pd_array",
+    "thruster_nacelle",
+    "cargo_bay",
+    "refinery_core"
+  ]
+}

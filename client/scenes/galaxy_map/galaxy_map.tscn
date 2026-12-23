@@ -1,0 +1,94 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scenes/galaxy_map/galaxy_map.gd" id="1_gmap"]
+
+[node name="GalaxyMap" type="Node2D"]
+script = ExtResource("1_gmap")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="HeaderPanel" type="PanelContainer" parent="UI"]
+offset_left = 14.0
+offset_top = 12.0
+offset_right = 456.0
+offset_bottom = 54.0
+
+[node name="Margin" type="MarginContainer" parent="UI/HeaderPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="HeaderLabel" type="Label" parent="UI/HeaderPanel/Margin"]
+layout_mode = 2
+text = "GALAXY CHART"
+
+[node name="NetworkPanel" type="PanelContainer" parent="UI"]
+offset_left = 14.0
+offset_top = 104.0
+offset_right = 282.0
+offset_bottom = 416.0
+
+[node name="Margin" type="MarginContainer" parent="UI/NetworkPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBox" type="VBoxContainer" parent="UI/NetworkPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="NetTitle" type="Label" parent="UI/NetworkPanel/Margin/VBox"]
+layout_mode = 2
+text = "◈ JUMP NETWORK & BOOKMARKS"
+
+[node name="NetScroll" type="ScrollContainer" parent="UI/NetworkPanel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="NodesList" type="VBoxContainer" parent="UI/NetworkPanel/Margin/VBox/NetScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="InfoPanel" type="PanelContainer" parent="UI"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -336.0
+offset_top = 14.0
+offset_right = -16.0
+offset_bottom = 266.0
+grow_horizontal = 0
+
+[node name="Margin" type="MarginContainer" parent="UI/InfoPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VBox" type="VBoxContainer" parent="UI/InfoPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="InfoLabel" type="Label" parent="UI/InfoPanel/Margin/VBox"]
+layout_mode = 2
+text = "Select a star system..."
+
+[node name="JumpButton" type="Button" parent="UI/InfoPanel/Margin/VBox"]
+layout_mode = 2
+text = "HYPER-WARP"
+
+[node name="BookmarkButton" type="Button" parent="UI/InfoPanel/Margin/VBox"]
+layout_mode = 2
+text = "★ BOOKMARK SECTOR [B]"
+
+[node name="CloseButton" type="Button" parent="UI/InfoPanel/Margin/VBox"]
+layout_mode = 2
+text = "RETURN TO SYSTEM [M]"
+

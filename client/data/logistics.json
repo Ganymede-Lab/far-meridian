@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "max_routes_per_system": 6,
+  "order": ["fuel_tanker", "ore_courier"],
+  "ships": {
+    "fuel_tanker": {
+      "name": "Helios Fuel Tanker",
+      "short": "FUEL TANKER",
+      "cargo_type": "fuel",
+      "sprite_key": "courier_fuel",
+      "sprite_size": [18.0, 18.0],
+      "color": "#38f09c",
+      "cost_credits": 120,
+      "cost_iron": 25,
+      "cost_titanium": 12,
+      "cost_crystal": 2,
+      "capacity": 80.0,
+      "cycle_sec": 42.0,
+      "desc": "Automated fuel shuttle. Flies visible orbital arcs from planetary Fuel Refineries to your Station or Citadel."
+    },
+    "ore_courier": {
+      "name": "Mule Ore Courier",
+      "short": "ORE COURIER",
+      "cargo_type": "ore",
+      "sprite_key": "courier_ore",
+      "sprite_size": [18.0, 18.0],
+      "color": "#ffbc42",
+      "cost_credits": 100,
+      "cost_iron": 22,
+      "cost_titanium": 10,
+      "cost_crystal": 0,
+      "capacity": 90.0,
+      "cycle_sec": 38.0,
+      "desc": "Automated ore freighter. Hauls extracted ore from planetary Outposts to your Station Vault or Citadel Vault."
+    }
+  }
+}

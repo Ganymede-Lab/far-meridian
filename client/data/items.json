@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "item_order": [
+    "quantum_core",
+    "sovereign_core",
+    "station_core_kit",
+    "station_module_kit"
+  ],
+  "drop_rates": {
+    "cave_ruins_quantum_core": 1.0,
+    "cave_crystal_vein_quantum_core": 0.25,
+    "overworld_monolith_quantum_core": 0.55,
+    "salvage_wreck_quantum_core": 0.40,
+    "salvage_wreck_frontier_bonus": 0.25,
+    "toxic_hulk_quantum_core": 1.0,
+    "toxic_hulk_sovereign_core": 1.0,
+    "alien_drone_quantum_core": 0.15,
+    "alien_boss_quantum_core_qty": 2,
+    "alien_boss_sovereign_core": 1.0,
+    "alien_boss_capship_bp": 0.75,
+    "first_qcore_pity": true
+  },
+  "items": {
+    "quantum_core": {
+      "name": "Quantum Core",
+      "short": "Q-CORE",
+      "glyph": "◈",
+      "category": "rare",
+      "color": "#b870ff",
+      "desc": "Rare crystalline regulator recovered from Planet Cave Ruins, Deep Crystal Veins, Monoliths, or Drifting Salvage Wrecks. Required at a Ground Fabricator to assemble a Station Core Kit."
+    },
+    "sovereign_core": {
+      "name": "Sovereign Core",
+      "short": "S-CORE",
+      "glyph": "✦",
+      "category": "rare",
+      "color": "#ffbe3b",
+      "desc": "Apex capital-grade gravitic core dropped by Planetary Toxic Hulk bosses and Frontier Alien Command Frigates. Marks mastery of Frontier combat & capital logistics."
+    },
+    "station_core_kit": {
+      "name": "Station Core Kit",
+      "short": "CORE KIT",
+      "glyph": "❖",
+      "category": "kit",
+      "color": "#52e0ff",
+      "desc": "Prefabricated Lagrange Core Hub assembly. Carry in your local ship hold to anchor a new Space Station at any Lagrange Point."
+    },
+    "station_module_kit": {
+      "name": "Station Frame Kit",
+      "short": "FRAME KIT",
+      "glyph": "⊞",
+      "category": "kit",
+      "color": "#38f596",
+      "desc": "Modular orbital structural frame for snapping station wings before your Orbital Fabricator Bay is online. Craft starter bundles on a planet — then build directly from orbital ore once your Station Fabricator is active!"
+    }
+  },
+  "ground_recipe_order": [
+    "craft_station_core_kit",
+    "craft_station_module_kits"
+  ],
+  "ground_recipes": {
+    "craft_station_core_kit": {
+      "name": "Station Core Kit (x1)",
+      "output_item": "station_core_kit",
+      "output_qty": 1,
+      "cost_iron": 20,
+      "cost_titanium": 10,
+      "cost_crystal": 4,
+      "cost_items": {
+        "quantum_core": 1
+      },
+      "color": "#52e0ff",
+      "desc": "Assembles a launch-ready Lagrange Station Core Hub. Carry to orbit to anchor your first Space Station."
+    },
+    "craft_station_module_kits": {
+      "name": "Station Frame Kits (x2)",
+      "output_item": "station_module_kit",
+      "output_qty": 2,
+      "cost_iron": 16,
+      "cost_titanium": 8,
+      "cost_crystal": 2,
+      "cost_items": {},
+      "color": "#38f596",
+      "desc": "Prefabricates 2 orbital wing frames (enough to snap a Solar Wing + Orbital Fabricator Bay right after founding!)."
+    }
+  },
+  "charter_tiers": [
+    {
+      "id": "tier_1_harvest",
+      "tier": 1,
+      "title": "TIER I — ORBITAL HARVEST & LANDFALL",
+      "summary": "Mine your first resources in space and touch down on a planetary surface.",
+      "steps": [
+        { "id": "mine_or_scoop", "label": "Mine an Asteroid (or Scoop Fuel from a Gas Giant / Star)" },
+        { "id": "land_planet", "label": "Land on any Planet Surface with an Explorer or Miner" }
+      ],
+      "reward": { "credits": 250, "iron": 20, "titanium": 10, "crystal": 0, "items": {} },
+      "reward_text": "+250 Cr, +20 Iron, +10 Titanium"
+    },
+    {
+      "id": "tier_2_colony",
+      "tier": 2,
+      "title": "TIER II — PLANETARY COLONY & GROUND FABRICATOR",
+      "summary": "Establish a powered surface outpost and erect a Ground Fabricator to manufacture orbital kits.",
+      "steps": [
+        { "id": "build_power_ext", "label": "Build a Solar Array & Ore Extractor on any Planet" },
+        { "id": "build_ground_fab", "label": "Build a Ground Fabricator at your Planetary Colony" }
+      ],
+      "reward": { "credits": 400, "iron": 0, "titanium": 15, "crystal": 6, "items": {} },
+      "reward_text": "+400 Cr, +15 Titanium, +6 Crystal"
+    },
+    {
+      "id": "tier_3_kits",
+      "tier": 3,
+      "title": "TIER III — QUANTUM CORE & STATION KITS",
+      "summary": "Recover a rare Quantum Core from a Cave Ruin, Crystal Vein, or Salvage Wreck, then assemble your launch kits.",
+      "steps": [
+        { "id": "recover_qcore", "label": "Recover a Quantum Core (Cave Ruins / Crystal Vein / Salvage Wreck)" },
+        { "id": "craft_core_kit", "label": "Fabricate a Station Core Kit at a powered Ground Fabricator" },
+        { "id": "craft_frame_kits", "label": "Fabricate Station Frame Kits (x2) for your starter orbital wings" }
+      ],
+      "reward": { "credits": 500, "iron": 0, "titanium": 0, "crystal": 0, "items": { "station_module_kit": 2 } },
+      "reward_text": "+500 Cr, +2 Bonus Station Frame Kits"
+    },
+    {
+      "id": "tier_4_bastion",
+      "tier": 4,
+      "title": "TIER IV — FIRST ORBITAL BASTION",
+      "summary": "Carry your kits to a Lagrange Point, anchor your Space Station, and bring an Orbital Fabricator Bay online.",
+      "steps": [
+        { "id": "found_station", "label": "Anchor a Lagrange Space Station using a Station Core Kit" },
+        { "id": "build_orbital_fab", "label": "Build a Solar Wing & Orbital Fabricator Bay on your Station" }
+      ],
+      "reward": { "credits": 750, "iron": 30, "titanium": 18, "crystal": 8, "items": {} },
+      "reward_text": "+750 Cr, +30 Iron, +18 Titanium, +8 Crystal"
+    },
+    {
+      "id": "tier_5_network",
+      "tier": 5,
+      "title": "TIER V — AUTOMATED LOGISTICS & FRONTIER REACH",
+      "summary": "Automate ore/fuel deliveries from your colonies, outfit your station decks, and push into the Frontier.",
+      "steps": [
+        { "id": "assign_courier", "label": "Assign an Automated Logistics Courier from a Planet Outpost" },
+        { "id": "upgrade_interior", "label": "Install a Station Interior Component or complete a Research Rank" },
+        { "id": "reach_frontier", "label": "Warp into a Frontier Sector (>= 2 LY from Core)" }
+      ],
+      "reward": { "credits": 1200, "iron": 0, "titanium": 0, "crystal": 0, "items": { "quantum_core": 1, "station_module_kit": 2 } },
+      "reward_text": "+1,200 Cr, +1 Quantum Core, +2 Station Frame Kits"
+    },
+    {
+      "id": "tier_6_apollo",
+      "tier": 6,
+      "title": "TIER VI — APOLLO DESCENT & PLANETARY MASTERY",
+      "summary": "Master Velocity Verlet orbital de-orbit burns and expand your planetary forward network.",
+      "steps": [
+        { "id": "apollo_descent", "label": "Complete a Verlet Orbital Descent Touchdown (Manual or AGC BURN_BABY_BURN)" },
+        { "id": "deploy_survey_or_fob", "label": "Build a Planetary Survey Beacon or Wild FOB Landing Pad" }
+      ],
+      "reward": { "credits": 1000, "iron": 0, "titanium": 25, "crystal": 10, "items": {} },
+      "reward_text": "+1,000 Cr, +25 Titanium, +10 Crystal"
+    },
+    {
+      "id": "tier_7_apex",
+      "tier": 7,
+      "title": "TIER VII — APEX HUNTER & DEEP SALVAGE",
+      "summary": "Hunt planetary apex predators and recover derelict space wrecks for Sovereign tech.",
+      "steps": [
+        { "id": "slay_toxic_hulk", "label": "Defeat a Toxic Hulk Apex Boss (or salvage an Apex Downed Ship Wreck)" },
+        { "id": "salvage_space_wreck", "label": "Salvage a Drifting Space Wreck (or recover a Sovereign Core)" }
+      ],
+      "reward": { "credits": 1500, "iron": 0, "titanium": 0, "crystal": 0, "items": { "sovereign_core": 1, "quantum_core": 1 } },
+      "reward_text": "+1,500 Cr, +1 Sovereign Core, +1 Quantum Core"
+    },
+    {
+      "id": "tier_8_frontier_combat",
+      "tier": 8,
+      "title": "TIER VIII — FRONTIER COMBAT & ALIEN TECH",
+      "summary": "Push into hostile alien quadrants, engage frontier raiders, and decode alien command tech.",
+      "steps": [
+        { "id": "defeat_space_enemy", "label": "Destroy an Outlaw Drone or Alien Raider in space combat" },
+        { "id": "defeat_alien_boss", "label": "Defeat a Frontier Alien Command Boss & decode its Alien Blueprint" }
+      ],
+      "reward": { "credits": 2200, "iron": 0, "titanium": 0, "crystal": 0, "items": { "quantum_core": 2, "sovereign_core": 1 } },
+      "reward_text": "+2,200 Cr, +2 Quantum Cores, +1 Sovereign Core"
+    },
+    {
+      "id": "tier_9_sovereign",
+      "tier": 9,
+      "title": "TIER IX — CAPITAL DRYDOCK & SOVEREIGN FLAGSHIP",
+      "summary": "Snap a 3+ segment Capital Drydock slipway onto your station and commission a Sovereign Capital Ship.",
+      "steps": [
+        { "id": "build_capship_drydock", "label": "Construct a 3+ Segment Capital Drydock Slipway on a Space Station" },
+        { "id": "own_capship", "label": "Commission & take the helm of a Sovereign Capital Ship" }
+      ],
+      "reward": { "credits": 3000, "iron": 40, "titanium": 30, "crystal": 18, "items": {} },
+      "reward_text": "+3,000 Cr, +40 Iron, +30 Titanium, +18 Crystal"
+    },
+    {
+      "id": "tier_10_commander",
+      "tier": 10,
+      "title": "TIER X — FAR MERIDIAN COMMANDER",
+      "summary": "Outfit your Sovereign flagship with modular hardpoints and link a Deep Frontier Jump Gate.",
+      "steps": [
+        { "id": "fit_capship_modules", "label": "Install 3+ Modular Hardpoint Pods on your Sovereign Capital Ship" },
+        { "id": "build_jump_gate_deep", "label": "Build a Quantum Jump Gate (or push >= 4 LY into Deep Frontier)" }
+      ],
+      "reward": { "credits": 5000, "iron": 0, "titanium": 0, "crystal": 0, "items": { "sovereign_core": 2, "station_module_kit": 4 } },
+      "reward_text": "+5,000 Cr, +2 Sovereign Cores, +4 Station Frame Kits"
+    }
+  ]
+}

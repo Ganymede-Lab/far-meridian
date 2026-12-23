@@ -1,0 +1,40 @@
+# Fly.io deployment config (~$3-5/mo shared-cpu-1x + 1GB persistent volume)
+# Usage:
+#   fly launch --no-deploy --copy-config
+#   fly volumes create verlet_data --size 1 --region iad
+#   fly deploy
+
+app = "verlet-frontier-server"
+primary_region = "iad"
+
+[build]
+  dockerfile = "server/Dockerfile"
+
+[env]
+  HOST = "0.0.0.0"
+  PORT = "8787"
+  STORAGE_DRIVER = "sqlite"
+  STATE_PATH = "/data/universe.sqlite"
+  SEISMIC_CYCLE_SECONDS = "3600"
+
+[mounts]
+  source = "verlet_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8787
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    interval = "30s"
+    timeout = "3s"
+    grace_period = "5s"
+    method = "GET"
+    path = "/health"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

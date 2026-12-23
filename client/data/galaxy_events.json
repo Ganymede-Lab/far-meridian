@@ -1,0 +1,71 @@
+{
+  "bloom_window_sec": 1200,
+  "bloom_mod": 5,
+  "bloom_yield_mult": 2,
+  "bloom_bonus_crystals": 4,
+  "flare_period_sec": 210,
+  "flare_warning_sec": 20,
+  "flare_active_sec": 18,
+  "wreck_window_sec": 1200,
+  "wrecks_per_sector": 2,
+  "wreck_prefixes": [
+    "ISV",
+    "CSV",
+    "ARC",
+    "VGR",
+    "KPR",
+    "NMD",
+    "DRF",
+    "HLC"
+  ],
+  "wreck_names": [
+    "Vanguard",
+    "Icarus",
+    "Nostromo",
+    "Meridian",
+    "Aegis",
+    "Kestrel",
+    "Solstice",
+    "Horizon",
+    "Cinder",
+    "Pioneers"
+  ],
+  "wreck_classes": [
+    {
+      "key": "shuttle",
+      "label": "Derelict Scout",
+      "iron": [8, 16],
+      "titanium": [4, 9],
+      "crystal": [2, 5],
+      "fuel": [25, 45],
+      "credits": [60, 110]
+    },
+    {
+      "key": "miner",
+      "label": "Fractured Ore Barge",
+      "iron": [16, 28],
+      "titanium": [8, 16],
+      "crystal": [3, 7],
+      "fuel": [35, 60],
+      "credits": [90, 150]
+    },
+    {
+      "key": "tanker",
+      "label": "Adrift Fuel Tanker",
+      "iron": [10, 18],
+      "titanium": [5, 10],
+      "crystal": [2, 4],
+      "fuel": [80, 130],
+      "credits": [75, 130]
+    },
+    {
+      "key": "relay",
+      "label": "Broken Warp Probe",
+      "iron": [6, 12],
+      "titanium": [6, 12],
+      "crystal": [6, 11],
+      "fuel": [20, 40],
+      "credits": [110, 180]
+    }
+  ]
+}

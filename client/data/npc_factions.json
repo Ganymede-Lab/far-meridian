@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "growth_rate_mult": 0.12,
+  "spawn_chance": 0.18,
+  "max_outposts": 5,
+  "max_station_modules": 8,
+  "max_logistics_routes": 2,
+  "stage_thresholds_eff_hours": {
+    "stage_1_outpost": 6.0,
+    "stage_2_station": 24.0,
+    "stage_3_economy": 60.0
+  },
+  "anchored_sectors": {
+    "-1,-1": {
+      "faction_id": "vespera_guild",
+      "body_index": 3,
+      "lagrange_id": "lp_3_L2",
+      "initial_age_hours": 96.0,
+      "station_name": "Vespera Exchange L2"
+    },
+    "-2,0": {
+      "faction_id": "ironclad_raiders",
+      "body_index": 2,
+      "lagrange_id": "lp_2_L2",
+      "initial_age_hours": 48.0,
+      "station_name": "Ironclad Redoubt L2"
+    }
+  },
+  "factions": {
+    "vespera_guild": {
+      "id": "vespera_guild",
+      "name": "Vespera Trade Guild",
+      "short_name": "VESPERA",
+      "owner_tag": "[NPC] Vespera Trade Guild",
+      "color": "#38f5b8",
+      "disposition": "neutral",
+      "specialty": "Crystal & Fuel Trade Hub (+22% Cry / +12% Ti)",
+      "station_suffix": "Exchange Bastion",
+      "patrol_count": 2,
+      "patrol_name": "Vespera Escort",
+      "trade_buy_mults": {
+        "iron": 1.04,
+        "titanium": 1.12,
+        "crystal": 1.22
+      },
+      "module_plan": [
+        { "type": "solar_wing", "cell_x": 0, "cell_y": -1, "rot": 3 },
+        { "type": "solar_wing", "cell_x": 0, "cell_y": -2, "rot": 3 },
+        { "type": "docking_pier", "cell_x": 1, "cell_y": 0, "rot": 0 },
+        { "type": "orbital_vault", "cell_x": -1, "cell_y": 0, "rot": 2 },
+        { "type": "fuel_depot", "cell_x": -2, "cell_y": 0, "rot": 2 },
+        { "type": "cross_hub", "cell_x": 0, "cell_y": 1, "rot": 1 },
+        { "type": "trade_concourse", "cell_x": -1, "cell_y": 1, "rot": 2 }
+      ]
+    },
+    "meridian_miners": {
+      "id": "meridian_miners",
+      "name": "Meridian Free Miners",
+      "short_name": "MERIDIAN",
+      "owner_tag": "[NPC] Meridian Free Miners",
+      "color": "#ffd04d",
+      "disposition": "friendly",
+      "specialty": "Bulk Ore & Refinery Cooperative (+18% Fe / +10% Ti)",
+      "station_suffix": "Refinery Platform",
+      "patrol_count": 2,
+      "patrol_name": "Miner Watchman",
+      "trade_buy_mults": {
+        "iron": 1.18,
+        "titanium": 1.10,
+        "crystal": 1.02
+      },
+      "module_plan": [
+        { "type": "solar_wing", "cell_x": 0, "cell_y": -1, "rot": 3 },
+        { "type": "solar_wing", "cell_x": 0, "cell_y": -2, "rot": 3 },
+        { "type": "docking_pier", "cell_x": 1, "cell_y": 0, "rot": 0 },
+        { "type": "orbital_vault", "cell_x": -1, "cell_y": 0, "rot": 2 },
+        { "type": "fuel_depot", "cell_x": -2, "cell_y": 0, "rot": 2 },
+        { "type": "cross_hub", "cell_x": 0, "cell_y": 1, "rot": 1 },
+        { "type": "fabricator_bay", "cell_x": 0, "cell_y": 2, "rot": 1 }
+      ]
+    },
+    "ironclad_raiders": {
+      "id": "ironclad_raiders",
+      "name": "Ironclad Frontier Raiders",
+      "short_name": "IRONCLAD",
+      "owner_tag": "[NPC] Ironclad Raiders",
+      "color": "#ff6b4a",
+      "disposition": "hostile",
+      "specialty": "Hostile PvE Stronghold — Rich Salvage & Black Market (+24% Ti)",
+      "station_suffix": "Corsair Redoubt",
+      "patrol_count": 3,
+      "patrol_name": "Ironclad Corsair",
+      "trade_buy_mults": {
+        "iron": 0.96,
+        "titanium": 1.24,
+        "crystal": 1.16
+      },
+      "module_plan": [
+        { "type": "solar_wing", "cell_x": 0, "cell_y": -1, "rot": 3 },
+        { "type": "solar_wing", "cell_x": 0, "cell_y": -2, "rot": 3 },
+        { "type": "security_spire", "cell_x": 1, "cell_y": 0, "rot": 0 },
+        { "type": "orbital_vault", "cell_x": -1, "cell_y": 0, "rot": 2 },
+        { "type": "fuel_depot", "cell_x": -2, "cell_y": 0, "rot": 2 },
+        { "type": "cross_hub", "cell_x": 0, "cell_y": 1, "rot": 1 },
+        { "type": "docking_pier", "cell_x": 0, "cell_y": 2, "rot": 1 }
+      ]
+    },
+    "helios_salvage": {
+      "id": "helios_salvage",
+      "name": "Helios Salvage Syndicate",
+      "short_name": "HELIOS",
+      "owner_tag": "[NPC] Helios Salvage",
+      "color": "#a86bff",
+      "disposition": "neutral",
+      "specialty": "Wreck Reclamation & Rare Crystal Brokers (+20% Cry)",
+      "station_suffix": "Salvage Yard",
+      "patrol_count": 2,
+      "patrol_name": "Helios Cutter",
+      "trade_buy_mults": {
+        "iron": 1.06,
+        "titanium": 1.08,
+        "crystal": 1.20
+      },
+      "module_plan": [
+        { "type": "solar_wing", "cell_x": 0, "cell_y": -1, "rot": 3 },
+        { "type": "solar_wing", "cell_x": 0, "cell_y": -2, "rot": 3 },
+        { "type": "docking_pier", "cell_x": 1, "cell_y": 0, "rot": 0 },
+        { "type": "trade_concourse", "cell_x": -1, "cell_y": 0, "rot": 2 },
+        { "type": "orbital_vault", "cell_x": -2, "cell_y": 0, "rot": 2 },
+        { "type": "cross_hub", "cell_x": 0, "cell_y": 1, "rot": 1 },
+        { "type": "security_spire", "cell_x": 0, "cell_y": 2, "rot": 1 }
+      ]
+    }
+  }
+}

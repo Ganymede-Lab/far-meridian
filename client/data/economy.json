@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "market_window_sec": 900,
+  "frontier_richness_per_ly": 0.15,
+  "frontier_richness_max_bonus": 1.20,
+  "commodities": {
+    "iron": {
+      "name": "Iron Ore",
+      "short": "Fe",
+      "sell_base": 4,
+      "buy_base": 7,
+      "lot_size": 25,
+      "color": "#a8b8cc"
+    },
+    "titanium": {
+      "name": "Titanium Alloy",
+      "short": "Ti",
+      "sell_base": 11,
+      "buy_base": 18,
+      "lot_size": 15,
+      "color": "#52e0ff"
+    },
+    "crystal": {
+      "name": "Warp Crystal",
+      "short": "Cry",
+      "sell_base": 28,
+      "buy_base": 44,
+      "lot_size": 6,
+      "color": "#c875ff"
+    },
+    "fuel": {
+      "name": "Refined Plasma Fuel",
+      "short": "FUEL",
+      "sell_base": 1,
+      "buy_base": 2,
+      "lot_size": 100,
+      "color": "#38f596"
+    }
+  },
+  "blueprint_order": [
+    "bp_thruster_overclock",
+    "bp_deep_scanner",
+    "bp_fuel_efficiency",
+    "bp_mining_focus",
+    "bp_thermal_weave",
+    "bp_supercruise_coil"
+  ],
+  "blueprints": {
+    "bp_thruster_overclock": {
+      "name": "Ion Injector Manifold",
+      "tag": "+18% THRUST",
+      "cost_credits": 260,
+      "min_frontier_ly": 1.5,
+      "color": "#52e0ff",
+      "thrust_mult": 1.18,
+      "turn_mult": 1.15,
+      "desc": "+18% Thrust & +15% Turn Agility across your entire fleet."
+    },
+    "bp_deep_scanner": {
+      "name": "Deep-Frontier Survey Array",
+      "tag": "GALAXY SCAN",
+      "cost_credits": 280,
+      "min_frontier_ly": 1.5,
+      "color": "#ffd04d",
+      "radar_range_mult": 1.45,
+      "galaxy_scan": true,
+      "desc": "Reveals Frontier Richness, Wreck signals & Trade Multipliers across the Galaxy Map."
+    },
+    "bp_fuel_efficiency": {
+      "name": "Closed-Loop Plasma Baffles",
+      "tag": "-22% FUEL BURN",
+      "cost_credits": 320,
+      "min_frontier_ly": 2.0,
+      "color": "#38f596",
+      "fuel_burn_mult": 0.78,
+      "desc": "Cuts thruster & Supercruise fuel consumption by 22% on all hulls."
+    },
+    "bp_mining_focus": {
+      "name": "Harmonic Beam Focuser",
+      "tag": "+35% MINING",
+      "cost_credits": 360,
+      "min_frontier_ly": 2.5,
+      "color": "#ff9e38",
+      "mining_mult": 1.35,
+      "desc": "+35% Asteroid & Seismic Cave extraction speed and ore yield."
+    },
+    "bp_thermal_weave": {
+      "name": "Aegis Ablative Hull Weave",
+      "tag": "-35% HEAT / +40 HULL",
+      "cost_credits": 420,
+      "min_frontier_ly": 3.0,
+      "color": "#ff6b6b",
+      "heat_mult": 0.65,
+      "hull_bonus": 40.0,
+      "desc": "-35% Solar Flare & Corona thermal buildup + 40 bonus max Hull."
+    },
+    "bp_supercruise_coil": {
+      "name": "Slipstream Resonance Coil",
+      "tag": "+30% SUPERCRUISE",
+      "cost_credits": 480,
+      "min_frontier_ly": 3.5,
+      "color": "#b478ff",
+      "supercruise_speed_mult": 1.30,
+      "supercruise_spool_mult": 0.45,
+      "desc": "+30% Supercruise top speed & rapid slipstream spool-up."
+    }
+  }
+}

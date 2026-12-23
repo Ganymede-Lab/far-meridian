@@ -1,0 +1,17 @@
+{
+  "iron": {
+    "name": "Ferrite Ore",
+    "color": [0.82, 0.56, 0.36],
+    "credits": 12
+  },
+  "titanium": {
+    "name": "Titanium Vein",
+    "color": [0.64, 0.84, 0.96],
+    "credits": 25
+  },
+  "crystal": {
+    "name": "Warp Crystal",
+    "color": [0.82, 0.44, 1.0],
+    "credits": 55
+  }
+}

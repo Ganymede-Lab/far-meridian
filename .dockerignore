@@ -1,0 +1,14 @@
+.git
+client/*
+!client/data/
+client/data/*
+!client/data/buildings.json
+!client/data/galaxy_events.json
+server/universe_state.json
+server/universe_state.json.tmp
+server/*.sqlite
+server/*.sqlite-wal
+server/*.sqlite-shm
+server/*.db
+node_modules
+*.log

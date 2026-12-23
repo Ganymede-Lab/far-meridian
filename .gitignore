@@ -1,0 +1,40 @@
+# Far Meridian — .gitignore
+
+# Godot 4 cache & temporary artifacts (keep *.import tracked for pixel-art filter parity!)
+client/.godot/
+client/.mono/
+*.translation
+*.tmp
+*.bak
+
+# Live Universe Server runtime databases & local snapshots (NEVER commit player saves!)
+server/universe_state.sqlite
+server/universe_state.sqlite-wal
+server/universe_state.sqlite-shm
+server/universe_state.json
+server/*.sqlite
+server/*.sqlite-*
+
+# Local device deploy targets, logs & env secrets
+.steamdeck_target.json
+.rocknix_target.json
+.env
+.env.*
+*.log
+
+# Compiled & zipped release binaries in dist/ (keep FarMeridian.sh launch scripts & READMEs tracked!)
+dist/**/*.exe
+dist/**/*.x86_64
+dist/**/*.arm64
+dist/**/*.pck
+dist/**/*.zip
+dist/**/*.dmg
+dist/**/*.so
+dist/**/*.dll
+dist/**/*.dylib
+
+# OS & editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+node_modules/

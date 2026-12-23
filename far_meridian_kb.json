@@ -1,0 +1,354 @@
+{
+  "knowledge_base": {
+    "id": "far_meridian_api_and_architecture",
+    "parent_kb": "far_meridian_core",
+    "project_name": "Far Meridian",
+    "repo_slug": "verlet-frontier",
+    "version": "1.0.0",
+    "last_updated": "2026-12-18",
+    "status": "complete_verified_from_codebase",
+    "summary": "Far Meridian is a 2D orbital & planetary sandbox built in Godot 4.7.2 (GDScript) with a zero-dependency Node.js v24.19.0 Live Universe Server (HTTP REST + RFC 6455 WebSockets + built-in SQLite WAL). It features true Velocity Verlet symplectic orbital physics (ported 1:1 from Ganymede-Lab/Verlet), Apollo 11 'BURN_BABY_BURN' orbital descent & origin-continuous gravity-turn ascent, torus-wrapped multi-million-tile planetary continents, hourly seismic-cycle caves, modular Lagrange space stations with walkable co-op interiors, boardable Sovereign Capital Ships, automated logistics fleets, and cross-platform play (Windows, macOS, Steam Deck, and Retroid Pocket 6 running ROCKNIX Linux ARM64)."
+  },
+  "dual_server_architecture": {
+    "overview": "Architectural Clarification: While early conceptual notes envisioned a two-server split, the live Far Meridian codebase implements a SINGLE UNIFIED zero-dependency Node.js server (server/server.mjs) that serves BOTH universe clock/seed/event metadata AND persistent mutable world/player state over HTTP REST + RFC 6455 WebSockets (/ws) on one host/port (default 0.0.0.0:8787). Static sector topology, star classes, Keplerian planet/moon orbits, 20 sub-biomes, and 2560x2560 torus-wrapped planetary continents are generated 100% deterministically on the client from the server-authoritative universe_seed (4209173) and server_time_sec — eliminating any need for a separate static map server while keeping empty sectors at 0 CPU/RAM.",
+    "master_map_server": {
+      "role": "Served by the unified Node.js Live Server (server/server.mjs + server/galaxy_events.mjs) for universe seed, synchronized universal clock, hourly seismic cave cycle ID, global Seismic Crystal Bloom schedule, sector salvage wrecks, and discovery/rename registry — paired with deterministic client-side generation (client/core/universe/universe_generator.gd + continent_map.gd).",
+      "actual_deployment_note": "Logical role inside the unified server/server.mjs process (not a separate binary/port).",
+      "universe_seed": 4209173,
+      "seeded_generation_formula": "LCG coordinate hash (1103515245 * h + 12345 XOR prime-scaled coords) masked to 31-bit positive int; G_CONST = 22.0; 44% star density per (gx, gy) cell with guaranteed origin star at (0, 0).",
+      "known_sectors": [
+        {
+          "coords": [0, 0],
+          "generated_name_notes": "Origin Core System (SEC 1.0, always present, 5 planets, offset (0,0), Class G star). Live SQLite DB shows discovered_by S0ulJ4k3r-02 with 1 Lagrange Space Station (Velual Raix L2 Bastion) and 22 surface outpost modules."
+        },
+        {
+          "coords": [1, 0],
+          "generated_name_notes": "Adjacent Core sector discovered by S0ulJ4k3r-01 in live SQLite state (3-6 planets procedurally generated from seed 4209173)."
+        },
+        {
+          "coords": [1, -1],
+          "generated_name_notes": "Discovered by S0ulJ4k3r-01 in live SQLite state."
+        },
+        {
+          "coords": [-1, -3],
+          "generated_name_notes": "Discovered by S0ulJ4k3r-01 in live SQLite state."
+        },
+        {
+          "coords": [2, 2],
+          "generated_name_notes": "Discovered by Pilot-BeaverDos in live SQLite state with 2 planetary outpost modules."
+        }
+      ],
+      "protocol": "HTTP/1.1 JSON REST (with CORS enabled) + deterministic client-side RNG seeded from server clock/seed",
+      "host_and_port": "0.0.0.0:8787 (default local http://127.0.0.1:8787; Tailscale LAN/VPN host e.g. http://100.110.8.12:8787; local LAN e.g. http://192.168.68.55:8787)",
+      "auth_method": "Lightweight pilot profile identity (player_id / session_id slug [a-zA-Z0-9_-]{2,48} + player_name) designed for private LAN/Tailscale co-op servers; discoverer-only enforcement on system/body renames and route-owner enforcement on logistics recall.",
+      "endpoints_or_messages": [
+        {
+          "name": "GET /health",
+          "direction": "client_to_server",
+          "payload_schema": "No body",
+          "response_schema": "{ ok: bool, storage_driver: 'sqlite'|'json', online_players: int, ws_clients: int, active_rooms: int, discovered_systems: int, server_time_sec: float, universe_seed: int, seismic_cycle_seconds: int, seismic_cycle_id: int, seismic_cycle_remaining_sec: int }"
+        },
+        {
+          "name": "GET /api/universe",
+          "direction": "client_to_server",
+          "payload_schema": "No body",
+          "response_schema": "{ ...clockInfo, bloom_schedule: Array<BloomWindow>, systems: Map<'gx,gy', SystemSummary>, active_players: Array<{ player_id, player_name, gx, gy, state }> }"
+        },
+        {
+          "name": "GET /api/events?gx=<int>&gy=<int>",
+          "direction": "client_to_server",
+          "payload_schema": "Query params gx, gy",
+          "response_schema": "{ ...clockInfo, bloom_schedule: Array, sector_events: { solar_flare, crystal_bloom, salvage_wrecks: Array } }"
+        },
+        {
+          "name": "GET /api/system/:gx/:gy",
+          "direction": "client_to_server",
+          "payload_schema": "Path params gx, gy",
+          "response_schema": "{ ...clockInfo, system: { gx, gy, discovered_by, custom_name, body_names, beacons, outposts, outpost_ledgers, carriers, stations, logistics_routes, security_logs }, security: SecurityInfo, faction: FactionInfo, events: SectorEvents, active_players: Array }"
+        },
+        {
+          "name": "POST /api/system/:gx/:gy/discover",
+          "direction": "client_to_server",
+          "payload_schema": "{ player_name: string }",
+          "response_schema": "{ ok: bool, newly_discovered: bool, system: SystemRecord, ...clockInfo }"
+        },
+        {
+          "name": "POST /api/system/:gx/:gy/rename",
+          "direction": "client_to_server",
+          "payload_schema": "{ player_name: string, body_index: int (-1 for system, >=0 for body), new_name: string (max 28 chars) }",
+          "response_schema": "{ ok: bool, body_index: int, new_name: string, system: SystemRecord, ...clockInfo } (403 if non-discoverer)"
+        }
+      ]
+    },
+    "player_state_server": {
+      "role": "Unified into server/server.mjs + server/routes/stations_routes.mjs + server/ws_rooms.mjs + server/state_store.mjs. Handles persistent player profiles (credits, fleet, vaults, blueprints, Charter progress, standing/bounties), persistent parked Citadel Carriers (5-day inactive TTL), modular Lagrange Space Stations, Sovereign Capital Ships, planetary outposts & offline-accruing resource ledgers, automated logistics routes, salvage wreck claims, security incidents, and real-time WebSocket co-op/PvP rooms.",
+      "authority_model": "Hybrid: Server-authoritative for persistent world state (stations, outposts, resource ledgers, wreck claims, security standings/bounties, 8-hour station reinforcement locks, player profile saves, and on-demand room mined/drilled caches); Client-authoritative for local Verlet flight kinematics, orbital descent physics, and combat hit reporting relayed via WebSocket room events.",
+      "tick_rate_hz": "Client WebSocket telemetry sends at ~18.18 Hz (WS_STATE_SEND_INTERVAL_SEC = 0.055s) plus immediate flushes on discrete state changes (thrust, mining, scooping, supercruise, skiff, lightbar). HTTP presence heartbeat every 8s (30s TTL). WS keepalive ping every 12s (client) / 20s (server) with 45s stale timeout. Offline resource/fuel ledgers compute lazily via exact wall-clock deltas (0 background CPU tick loop).",
+      "protocol": "HTTP/1.1 JSON REST for persistent mutations + Zero-dependency RFC 6455 WebSockets (ws://<host>:8787/ws) for real-time room state & combat/mining events",
+      "host_and_port": "Same unified endpoint as master_map_server: 0.0.0.0:8787 (HTTP + /ws upgrade on same port)",
+      "persistence": {
+        "database_or_store": "Built-in Node.js v24 node:sqlite (DatabaseSync) in WAL mode (PRAGMA journal_mode = WAL; PRAGMA synchronous = NORMAL) at server/universe_state.sqlite with automatic legacy JSON migration and atomic-rename JSON fallback (server/universe_state.json). Tables: meta(key,value), systems(sector_key,json), players(player_id,json), claimed_wrecks(wreck_id,json), capships(owner_slug,json).",
+        "save_interval_sec": "Immediate per-row transactional SQLite upsert on every state-mutating REST POST (saveSystem / savePlayer / saveCapship / saveClaimedWrecks); client also auto-saves locally to user://pilot_<id>.json and syncs profile to POST /api/player/:id on dock, launch, trade, charter claim, and exit."
+      },
+      "endpoints_and_mutations": [
+        "POST /api/presence — update player sector/scene presence (30s TTL)",
+        "GET|POST /api/player/:player_id — fetch or persist full pilot profile (fleet, cargo, vaults, blueprints, Charter progress, standing, bounty_cr)",
+        "GET /api/security/bounties — top 40 active bounties / negative-standing pilots",
+        "POST /api/player/:player_id/security/clear-bounty — pay off bounty & clear criminal timer",
+        "POST /api/player/:player_id/security/commend — increase pilot security standing",
+        "GET|POST /api/capship/:slug — load or persist Sovereign Capital Ship (location, mooring, 6 hardpoint modules, 6-deck interior components, research, vault)",
+        "POST /api/system/:gx/:gy/beacons — deploy persistent orbital Warp Beacon (max 32/system)",
+        "POST /api/system/:gx/:gy/carrier — park/sync persistent Citadel Carrier position, velocity, berth & Lagrange mooring (5-day inactive TTL, deduplicated case-insensitively per owner across galaxy)",
+        "POST /api/system/:gx/:gy/outposts — build/replace planetary outpost building (banks accrued ledger first)",
+        "POST /api/system/:gx/:gy/outposts/remove — salvage planetary building",
+        "POST /api/system/:gx/:gy/outposts/collect — collect accrued offline ore & fuel from planet ledger",
+        "POST /api/system/:gx/:gy/stations/found — anchor new Lagrange Space Station Core Hub (409 if Lagrange point occupied)",
+        "POST /api/system/:gx/:gy/stations/build — snap-socket new station module on grid (-12..12) with timed build_duration_sec",
+        "POST /api/system/:gx/:gy/stations/remove — salvage non-core station module and its interior slots",
+        "POST /api/system/:gx/:gy/stations/transfer — transactional ore/fuel deposit/withdrawal with server vault & fuel cap clamping",
+        "POST /api/system/:gx/:gy/stations/interior-install — install room-category-validated upgrade into walkable interior deck slot",
+        "POST /api/system/:gx/:gy/stations/interior-remove — remove interior upgrade",
+        "POST /api/system/:gx/:gy/stations/research — advance station research tree rank (max rank 3)",
+        "POST /api/system/:gx/:gy/stations/damage — apply siege damage; triggers 8-hour (28800s) invulnerable reinforcement lock at <=50% shield and logs security offense in monitored zones",
+        "POST /api/system/:gx/:gy/logistics/assign — register automated courier/tanker route (max 6 per pilot per system)",
+        "POST /api/system/:gx/:gy/logistics/remove — recall automated logistics ship (owner-only)",
+        "POST /api/system/:gx/:gy/security/report — report monitored-space crime, apply standing penalty, bounty, criminal timer, and broadcast WS security_alert",
+        "POST /api/system/:gx/:gy/events/claim-wreck — atomically claim drifting salvage wreck once across all pilots and broadcast WS wreck_claimed"
+      ],
+      "state_sync_rules": {
+        "ship_positions": "Client broadcasts JSON 'state' frames over WebSocket at ~18 Hz (or immediately on discrete flag changes). Server relays 'peer_state' to all other peers in the room. Clients render remote peers using continuous kinematic dead-reckoning (lead clamped <= 0.16s) + exponential error smoothing (pos_corr=1-exp(-9.5*dt), vel_corr=1-exp(-12*dt), ang_corr=1-exp(-12.5*dt)), with instant snap on teleports >850 px (Blink Warp) and 25s stale peer eviction.",
+        "inventory_and_vault": "Station vaults and planetary outpost ledgers use transactional REST endpoints (/stations/transfer, /outposts/collect) that compute exact elapsed production/fuel accrual and clamp to server-validated vault/fuel capacities before committing to SQLite WAL. Player-owned holds/vaults persist per-profile via /api/player/:id.",
+        "conflict_resolution": "First-writer-wins with server-side validation for exclusive slots (Lagrange point founding -> 409, station grid socket -> 409, salvage wreck claim -> already_claimed:true, duplicate WS player_id in room -> silent eviction of stale socket without false peer_left). Outpost ledgers bank accrued production before any module add/remove. Mutating REST calls trigger wsRooms.notifySystemDirty(gx, gy, reason) so connected peers immediately re-fetch updated sector state."
+      }
+    }
+  },
+  "verlet_ruby_gem": {
+    "gem_name": "NONE (Native GDScript 1:1 Port of Ganymede-Lab/Verlet — no Ruby runtime or external gem bridge!)",
+    "origin_reference": "Ganymede-Lab/Verlet (Velocity Verlet symplectic integrator algorithm)",
+    "version": "1.0.0-gdscript-native",
+    "repo_or_local_path": "client/core/physics/verlet_particle.gd (core integrator) + client/scenes/solar_system/orbital_autopilot.gd + client/scenes/solar_system/orbital_descent.gd + client/scenes/solar_system/solar_system.gd",
+    "physics_model": {
+      "integration_method": "Symplectic Velocity Verlet integration: half-peek position r_new = r + v*dt + 0.5*a*dt^2, recompute gravitational + thrust acceleration a_new = f(r_new), catch-up velocity v_new = v + 0.5*(a + a_new)*dt. Conserves orbital energy over long orbits with zero Euler spiral drift.",
+      "fixed_timestep_dt": "Runs inside Godot _physics_process(delta) (60 Hz nominal, dt ~= 0.01667s) with dynamic sub-stepping under time-warp (sub_steps = max(1, round(time_warp_scale)) for 1x/4x/12x warp so step_dt stays ~1/60s). Planet-frame trajectory prediction runs 165 Verlet steps at dt = 0.24s (orbital_descent.gd).",
+      "constraint_iterations": "0 rigid-body solver iterations for orbital flight (pure N-body gravitational field from analytic Keplerian star/planet/moon positions, G_CONST = 22.0). Soft spring-damper Hooke's law constraint for Tow Cable salvage towing (rest_length=78, max_break=340, spring_k=14.0, damping=3.2). Elastic collision impulse (elasticity=0.58, safe_rel_speed=65 m/s) on ship/asteroid impacts.",
+      "damping_or_drag": "Zero artificial space drag in normal Newtonian/Verlet flight (true momentum conservation, including momentum-preserving interstellar warp). Optional Supercruise slipstream smoothly steers velocity vector along nose up to max speed while cancelling 85% gravity; SAS/Orbit Lock/Lagrange Lock apply explicit RCS feedback accelerations; Orbital Descent applies tidal cancellation (-d_tidal) so planet-frame orbits stay rock-solid."
+    },
+    "godot_bridge": {
+      "interface_type": "Direct native in-process GDScript class (class_name VerletParticle extends RefCounted) — zero subprocess, zero FFI, zero socket/IPC bridge, zero serialization overhead.",
+      "serialization_format": "Not applicable for physics stepping (native Godot Vector2 / float structs in RAM). Networked snapshots serialize particle position/velocity as flat JSON numbers (x, y, vx, vy, angle) over WebSocket.",
+      "inputs_to_gem": "Initial (x, y, vx, vy, mass), step_dt, gravitational acceleration from UniverseGenerator.compute_gravity_at(bodies, pos, sim_time), player/autopilot/AGC thruster acceleration vectors, and optional spring tow-cable forces.",
+      "outputs_to_godot": "Updated VerletParticle.position (Vector2), VerletParticle.velocity (Vector2), VerletParticle.acceleration (Vector2), predicted orbital arc PackedVector2Array, periapsis/apoapsis markers, impact longitude & ETA, and surface touchdown / atmospheric heating telemetry."
+    },
+    "key_classes_and_methods": [
+      {
+        "class": "VerletParticle (client/core/physics/verlet_particle.gd)",
+        "method": "update_position(dt: float)",
+        "signature": "func update_position(dt: float) -> void",
+        "purpose": "Velocity Verlet position half-peek: position += velocity * dt + 0.5 * acceleration * dt^2."
+      },
+      {
+        "class": "VerletParticle (client/core/physics/verlet_particle.gd)",
+        "method": "update_velocity(new_acceleration: Vector2, dt: float)",
+        "signature": "func update_velocity(new_acceleration: Vector2, dt: float) -> void",
+        "purpose": "Velocity Verlet velocity catch-up: velocity += 0.5 * (acceleration + new_acceleration) * dt; stores new_acceleration."
+      },
+      {
+        "class": "VerletParticle (client/core/physics/verlet_particle.gd)",
+        "method": "step_with_accel(dt: float, accel_fn: Callable)",
+        "signature": "func step_with_accel(dt: float, accel_fn: Callable) -> void",
+        "purpose": "Executes one full symplectic Velocity Verlet step using an arbitrary acceleration callback."
+      },
+      {
+        "class": "OrbitalDescent (client/scenes/solar_system/orbital_descent.gd)",
+        "method": "predict_planet_frame_arc(...)",
+        "signature": "static func predict_planet_frame_arc(bodies: Array, body_idx: int, ship_p: VerletParticle, sim_time: float, lz_markers: Array, steps: int = 165, dt: float = 0.24) -> Dictionary",
+        "purpose": "Runs a 165-step planet-frame Velocity Verlet simulation to predict closed orbits, periapsis/apoapsis, atmospheric entry, exact rim impact longitude, LZ capture match, and impact ETA."
+      },
+      {
+        "class": "OrbitalDescent (client/scenes/solar_system/orbital_descent.gd)",
+        "method": "step_agc_pdi(...)",
+        "signature": "static func step_agc_pdi(...) -> Dictionary",
+        "purpose": "Apollo 11 'BURN_BABY_BURN' Master Ignition 4-phase guidance computer (coast -> pdi_burn -> glide -> terminal) with body-scale-proportional burn tuning (get_body_burn_scale) and pinpoint LZ touchdown."
+      },
+      {
+        "class": "OrbitalDescent (client/scenes/solar_system/orbital_descent.gd)",
+        "method": "compute_ascent_frame(...)",
+        "signature": "static func compute_ascent_frame(...) -> Dictionary",
+        "purpose": "Computes 2-stage gravity-turn ascent animation from exact planetary liftoff longitude rim point into a clean Velocity Verlet parking orbit with control lock until burn completion."
+      },
+      {
+        "class": "OrbitalAutopilot (client/scenes/solar_system/orbital_autopilot.gd)",
+        "method": "get_body_frame_accel(...) / step_autopilot(...)",
+        "signature": "static func get_body_frame_accel(bodies: Array, body_idx: int, sim_time: float) -> Vector2",
+        "purpose": "Computes analytic body-frame acceleration for tidal cancellation, Orbit Lock, Lagrange Point Lock, and automated interplanetary transfer burns."
+      }
+    ]
+  },
+  "godot_networking": {
+    "godot_version": "Godot Engine v4.7.2-stable (GL Compatibility on Windows/macOS/Steam Deck; native Wayland + Mobile/Turnip Vulkan 1.4 on ROCKNIX ARM64 with GLES3 fallback)",
+    "multiplayer_api": "Custom dual-channel architecture: Godot HTTPRequest nodes for persistent REST API calls + Godot WebSocketPeer (raw RFC 6455 JSON frames to ws://<server>/ws) for real-time multiplayer rooms. Does NOT use Godot high-level MultiplayerAPI, ENetMultiplayerPeer, MultiplayerSpawner, or MultiplayerSynchronizer (chosen for zero-dependency Node.js compatibility, Tailscale/NAT friendliness, HTTP fallback, and zero-CPU on-demand rooms).",
+    "scene_replication": {
+      "spawner_nodes": "None (custom procedural immediate-mode _draw() rendering of NetworkClient.room_peers in SolarSystem, PlanetSurface, CaveInterior, and StationInterior).",
+      "synchronizer_nodes": "None (handled centrally by Autoload singleton NetworkClient at client/core/universe/network_client.gd).",
+      "room_id_formats": [
+        "sector:<gx>,<gy> (solar system flight, combat, asteroid mining, salvage)",
+        "surface:<gx>,<gy>:<body_index> (planetary continent exploration, fauna combat, wall drilling, outposts)",
+        "cave:<gx>,<gy>:<body_index>:<cycle_id> (hourly seismic-cycle cave co-op & fauna)",
+        "station:<gx>,<gy>:<station_id> (walkable modular space station interior co-op hangout)"
+      ],
+      "sync_properties": [
+        "player_id (string)",
+        "player_name (string)",
+        "gx, gy (int sector coordinates)",
+        "state (space | surface | cave | station)",
+        "ship_class (explorer | miner | hauler | interceptor | carrier | capship)",
+        "x, y, vx, vy, angle (kinematic pose & velocity)",
+        "thrusting, reversing, supercruise (propulsion FX flags)",
+        "mining, mining_tx, mining_ty, mining_blocked (mining laser beam sync)",
+        "scooping, scoop_body (fuel scoop beam sync)",
+        "in_skiff (planetary hover-skiff flag)",
+        "lightbar (Citadel Carrier forward lightbar toggle)",
+        "standing, bounty_cr, criminal (security status badge)"
+      ]
+    },
+    "rpc_contracts": [
+      {
+        "rpc_name": "WS join -> room_snapshot / peer_joined",
+        "mode": "client_to_server -> server_to_room",
+        "transfer_mode": "reliable (TCP WebSocket JSON text frame)",
+        "channel": "/ws",
+        "parameters": "Client sends { type:'join', room, player_id, player_name, gx, gy, state, ship_class, x, y, angle }; server replies with { type:'room_snapshot', peers, mined_asteroids, mined_cave_nodes, drilled_tiles, ...clockInfo } and broadcasts { type:'peer_joined', peer }."
+      },
+      {
+        "rpc_name": "WS state -> peer_state",
+        "mode": "client_to_server (~18 Hz) -> broadcast_excluding_sender",
+        "transfer_mode": "reliable (TCP WebSocket JSON text frame, max 64 KB frame)",
+        "channel": "/ws",
+        "parameters": "{ type:'state', x, y, vx, vy, angle, ship_class, thrusting, reversing, mining, mining_tx, mining_ty, mining_blocked, scooping, scoop_body, supercruise, in_skiff, lightbar, standing, bounty_cr, criminal }"
+      },
+      {
+        "rpc_name": "WS event: ship_weapon_fire & ship_damage",
+        "mode": "client_to_server -> broadcast_excluding_sender",
+        "transfer_mode": "reliable (TCP WebSocket JSON)",
+        "channel": "/ws",
+        "parameters": "ship_weapon_fire: { ox, oy, vx, vy, weapon, target_id }; ship_damage: { target_id, dmg, weapon }"
+      },
+      {
+        "rpc_name": "WS event: blaster_shot, fauna_hit, fauna_kill, fauna_shot, fauna_sync",
+        "mode": "client_to_server -> broadcast_excluding_sender (lowest player_id acts as fauna AI sim authority in co-op rooms)",
+        "transfer_mode": "reliable (TCP WebSocket JSON)",
+        "channel": "/ws",
+        "parameters": "blaster_shot: { ox, oy, dx, dy, weapon }; fauna_hit: { id, dmg }; fauna_kill: { id, name }; fauna_shot: { ox, oy, vx, vy, dmg, color }; fauna_sync: { list: [{ id, x, y, hp, a, st, pf, tw, fx }] }"
+      },
+      {
+        "rpc_name": "WS event: mine_asteroid, mine_cave_node, drill_tile",
+        "mode": "client_to_server -> cached in room (up to 256 entries) + broadcast",
+        "transfer_mode": "reliable (TCP WebSocket JSON)",
+        "channel": "/ws",
+        "parameters": "mine_asteroid: { asteroid_id }; mine_cave_node: { node_id }; drill_tile: { tx, ty }"
+      },
+      {
+        "rpc_name": "WS event: blink & station_emote",
+        "mode": "client_to_server -> broadcast_excluding_sender",
+        "transfer_mode": "reliable (TCP WebSocket JSON)",
+        "channel": "/ws",
+        "parameters": "blink: { from_x, from_y, to_x, to_y }; station_emote: { x, y, text }"
+      },
+      {
+        "rpc_name": "WS server push: system_dirty, security_alert, wreck_claimed, peer_left, pong",
+        "mode": "server_to_client",
+        "transfer_mode": "reliable (TCP WebSocket JSON)",
+        "channel": "/ws",
+        "parameters": "system_dirty: { gx, gy, reason, body_index } triggers clients in that sector to refresh REST /api/system/:gx/:gy; security_alert: { incident, sec_rating, zone_id }; wreck_claimed: { wreck_id, player_name, wreck_name }."
+      }
+    ],
+    "error_handling_and_reconnect": {
+      "disconnect_behavior": "Gracefully degrades to full Offline Single-Player Sandbox mode if server is unreachable. Clears room_peers on WS close, attempts WS auto-reconnect every 4.0s while online, and sends HTTP /health & /api/presence heartbeat every 8.0s to detect server recovery. Sends clean close frame (1000) on client exit or server switch.",
+      "latency_compensation": "Client-side continuous kinematic dead-reckoning (lead = min(packet_age, 0.16s)) blended with frame-rate-independent exponential smoothing (pos 9.5/s, vel 12/s, angle 12.5/s), tuned specifically for silky smoothness over Tailscale/WAN. Jumps >850 px snap immediately so Blink Warps don't rubber-band.",
+      "debug_flags_or_env_vars": {
+        "client_env": [
+          "FAR_MERIDIAN_DEFAULT_SERVER — overrides default server URL (used by ROCKNIX/handheld launcher scripts)",
+          "FAR_MERIDIAN_HANDHELD=1 — forces handheld gamepad UI prompts, VirtualCursor overlay, and handheld layout",
+          "VERLET_ALLOW_HEADLESS_NET=1 — enables networking during headless Godot automated tests (blocked by default in headless mode)"
+        ],
+        "server_env": [
+          "HOST (default 0.0.0.0)",
+          "PORT (default 8787)",
+          "UNIVERSE_SEED (default 4209173)",
+          "SEISMIC_CYCLE_SECONDS (default 3600)",
+          "CARRIER_INACTIVE_TTL_SEC (default 432000 = 5 days)",
+          "STORAGE_DRIVER (sqlite default | json)"
+        ]
+      }
+    }
+  },
+  "gameplay_systems_and_content": {
+    "core_loop_and_progression": {
+      "frontier_charter_tiers": 10,
+      "tier_summary": [
+        "Tier 1: Orbital Harvest & Landfall (mine/scoop + first planet landing)",
+        "Tier 2: Planetary Colony & Ground Fabricator (Solar Array + Ore Extractor + Ground Fabricator)",
+        "Tier 3: Quantum Core & Station Kits (recover rare Quantum Core from Cave Ruins/Crystal Vein/Wreck -> craft Station Core Kit + Frame Kits on planet)",
+        "Tier 4: First Orbital Bastion (anchor Lagrange Space Station with Core Kit -> build Solar Wing + Orbital Fabricator Bay)",
+        "Tier 5: Automated Logistics & Frontier Reach (assign courier, install station interior upgrade/research, warp >=2 LY)",
+        "Tier 6: Apollo Descent & Planetary Mastery (complete Verlet Orbital Descent touchdown + build Survey Beacon / Wild FOB Pad)",
+        "Tier 7-10: Capital Drydock (3+ inline drydock modules), Frontier Faction Blueprints & Boss Hunting (Toxic Hulk / Alien Command Frigates -> Sovereign Core drops), and Sovereign Capital Ship Commissioning & Flagship Mastery"
+      ],
+      "key_items_and_drop_rates": {
+        "items": ["quantum_core (Q-CORE)", "sovereign_core (S-CORE)", "station_core_kit (CORE KIT)", "station_module_kit (FRAME KIT)"],
+        "drop_rates": {
+          "cave_ruins_quantum_core": 1.0,
+          "cave_crystal_vein_quantum_core": 0.25,
+          "overworld_monolith_quantum_core": 0.55,
+          "salvage_wreck_quantum_core": 0.40,
+          "salvage_wreck_frontier_bonus": 0.25,
+          "toxic_hulk_quantum_core": 1.0,
+          "toxic_hulk_sovereign_core": 1.0,
+          "alien_drone_quantum_core": 0.15,
+          "alien_boss_quantum_core_qty": 2,
+          "alien_boss_sovereign_core": 1.0,
+          "alien_boss_capship_bp": 0.75,
+          "first_qcore_pity": true
+        }
+      }
+    },
+    "fleet_and_ship_classes": [
+      { "id": "explorer", "name": "Dart Explorer", "role": "Agile planetary lander & scout", "mass": 1.0, "thrust": 285, "cargo": 35, "hull": 100, "shield": 70, "can_land": true, "can_blink": true },
+      { "id": "miner", "name": "Prospector Rig", "role": "Industrial asteroid miner (2x ore yield & tractor)", "mass": 1.8, "thrust": 215, "cargo": 85, "hull": 135, "shield": 85, "can_land": true, "can_blink": true },
+      { "id": "hauler", "name": "Atlas Freighter", "role": "Bulk cargo & outpost freighter with Point-Defense", "mass": 3.4, "thrust": 150, "cargo": 260, "hull": 190, "shield": 115, "can_land": true, "can_blink": true },
+      { "id": "interceptor", "name": "Viper Interceptor", "role": "High-G strike fighter (+35% weapon output, Point-Defense)", "mass": 0.9, "thrust": 345, "cargo": 20, "hull": 115, "shield": 95, "can_land": true, "can_blink": true },
+      { "id": "carrier", "name": "Citadel Carrier", "role": "Persistent orbital mothership with Forward Lightbar & Hangar for small craft", "mass": 8.0, "thrust": 110, "cargo": 1200, "hull": 420, "shield": 360, "can_land": false, "can_blink": false },
+      { "id": "capship", "name": "Sovereign Capital Ship", "role": "Blueprint-crafted boardable multiplayer flagship (6 snap-socket hardpoints + 6 walkable co-op decks + 3-module inline Capital Drydock)", "mass": 18.0, "thrust": 94, "cargo": 3200, "hull": 960, "shield": 780, "can_land": false, "can_blink": false }
+    ],
+    "combat_and_factions": {
+      "space_weapons": [
+        "Twin Pulse Laser (shield_mult 1.35x, low heat, fast)",
+        "Kinetic Railgun (hull_mult 1.45x, real Newtonian recoil & knockback)",
+        "Seeker Torpedo (guided, interceptable by Point-Defense turrets with 92% intercept chance)"
+      ],
+      "ground_weapons_and_tools": ["Pulse Blaster", "Scatter Blaster (handheld-friendly spread)", "Plasma Cutter / Cliff Wall Drill (carves blocked POIs & syncs via WS drill_tile)"],
+      "ground_boss": "Toxic Hulk (hand-drawn multi-part rigged creature in client/core/combat/toxic_hulk_rig.gd with roar plate-flare animation, articulated legs/tail/mandibles, guards rare Apex Wreck blueprints & Sovereign Cores)",
+      "frontier_factions_beyond_4_ly": [
+        "Vexari Syndicate (East, crimson seeker-torpedo raiders, drops Vexari Overdrive Coil +10% thrust)",
+        "Kethril Collective (Northwest, crystalline phase-shield cruisers, drops Kethril Phase Matrix +15% shields)",
+        "Aurelian Armada (Southwest, armored railgun legionnaires, drops Aurelian Siege Capacitors +12% weapon output)"
+      ],
+      "security_and_siege": "Core Monitored vs Frontier vs Lawless zones; Security Spires raise sector rating; assaulting stations triggers 8-hour (28800s) invulnerable reinforcement lock at 50% shields."
+    },
+    "planetary_continents_and_caves": {
+      "continent_map": "Seamless N/S/E/W torus-wrapped procedural worlds (client/core/universe/continent_map.gd): Moons 512x512 (32x32 chunks), Medium Planets 1536x1536 (96x96 chunks), Large Planets 2560x2560 (160x160 chunks = 6.55M tiles). LRU cache capped at 96 chunks (<180 KB RAM). 128x128 Macro-Sectors stream 5 regional terrain archetypes, Regional Caves, Ancient Monoliths, Signal Relay Towers (3-ping triangulation -> Hidden Apex Wreck Lair), and active fauna.",
+      "visual_cohesion": "20 orbit-to-surface sub-biomes (planet_appearance.gd) with 3/4 hand-crafted pixel tilesets (surface_tileset.gd), live weather particles, and 4-pad reinforced landing aprons (Pads A-D) plus Wild FOB Landing Pads and wild-longitude drop support (wild:<deg>).",
+      "seismic_caves": "Hourly server-synced seismic_cycle_id regenerates cave layouts and crystal veins universe-wide; Seismic Crystal Blooms double cave ore yields on a synced galactic schedule."
+    },
+    "platforms_and_deployment": {
+      "targets": [
+        "Windows x86_64 (desktop GL Compatibility)",
+        "macOS Universal",
+        "Steam Deck (Linux x86_64 + full gamepad bindings & VirtualCursor)",
+        "Retroid Pocket 6 running ROCKNIX Linux ARM64 (native Wayland + Turnip Vulkan 1.4 mobile renderer with GLES3 fallback, 1-command SSH deploy via deploy_rocknix.ps1 / deploy_rocknix.cmd)"
+      ],
+      "controls": "Keyboard/Mouse (W/S thrust/reverse, Q/E rotate, A/D strafe, Shift fine control, Space/X fire, F interact/dock, J Cargo & Charter, M Galaxy Map) + full Gamepad/Handheld support with dynamic button prompts (InputBindings.hint()) and VirtualCursor overlay.",
+      "audio": "100% procedural Web/PCM synthesizer (client/core/audio/synth_audio.gd) generating thrusters, lasers, railguns, explosions, planetary wind, ambient space synth BGM, and Apollo-inspired PDI Ignition / Contact Light / Reentry Alarm audio cues."
+    }
+  }
+}

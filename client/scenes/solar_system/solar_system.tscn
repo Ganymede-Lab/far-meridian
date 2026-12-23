@@ -1,0 +1,614 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scenes/solar_system/solar_system.gd" id="1_solar"]
+
+[node name="SolarSystem" type="Node2D"]
+script = ExtResource("1_solar")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(0.85, 0.85)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="TopLeftPanel" type="PanelContainer" parent="HUD"]
+offset_left = 14.0
+offset_top = 48.0
+offset_right = 416.0
+offset_bottom = 150.0
+
+[node name="Margin" type="MarginContainer" parent="HUD/TopLeftPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 6
+
+[node name="VBox" type="VBoxContainer" parent="HUD/TopLeftPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="InfoLabel" type="Label" parent="HUD/TopLeftPanel/Margin/VBox"]
+layout_mode = 2
+text = "SECTOR (0, 0)"
+
+[node name="GaugesGrid" type="GridContainer" parent="HUD/TopLeftPanel/Margin/VBox"]
+layout_mode = 2
+columns = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 4
+
+[node name="SubLabel" type="Label" parent="HUD/TopLeftPanel/Margin/VBox"]
+layout_mode = 2
+text = "SPD 0 m/s"
+
+[node name="TopRightPanel" type="PanelContainer" parent="HUD"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -336.0
+offset_top = 12.0
+offset_right = -14.0
+offset_bottom = 72.0
+grow_horizontal = 0
+
+[node name="Margin" type="MarginContainer" parent="HUD/TopRightPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 6
+
+[node name="StatusLabel" type="Label" parent="HUD/TopRightPanel/Margin"]
+layout_mode = 2
+horizontal_alignment = 2
+text = "SERVER: CHECKING..."
+
+[node name="BottomBanner" type="PanelContainer" parent="HUD"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -320.0
+offset_top = -94.0
+offset_right = 320.0
+offset_bottom = -62.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Margin" type="MarginContainer" parent="HUD/BottomBanner"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 5
+
+[node name="PromptLabel" type="Label" parent="HUD/BottomBanner/Margin"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "Initializing Verlet Engine..."
+
+[node name="ActionDockPanel" type="PanelContainer" parent="HUD"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -460.0
+offset_top = -54.0
+offset_right = 460.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="DockRow" type="HFlowContainer" parent="HUD/ActionDockPanel"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 4
+
+[node name="BtnPrimary" type="Button" parent="HUD/ActionDockPanel/DockRow"]
+visible = false
+layout_mode = 2
+text = "LAND [E]"
+
+[node name="BtnRefuel" type="Button" parent="HUD/ActionDockPanel/DockRow"]
+visible = false
+layout_mode = 2
+text = "FUEL +0"
+
+[node name="BtnMine" type="Button" parent="HUD/ActionDockPanel/DockRow"]
+visible = false
+layout_mode = 2
+text = "MINE [F]"
+
+[node name="BtnAutoPath" type="Button" parent="HUD/ActionDockPanel/DockRow"]
+visible = false
+layout_mode = 2
+text = "AUTO-PATH [G]"
+
+[node name="BtnCruise" type="Button" parent="HUD/ActionDockPanel/DockRow"]
+layout_mode = 2
+text = "» CRUISE [V]"
+
+[node name="BtnOrbit" type="Button" parent="HUD/ActionDockPanel/DockRow"]
+layout_mode = 2
+text = "ORBIT [O]"
+
+[node name="BtnHangar" type="Button" parent="HUD/ActionDockPanel/DockRow"]
+visible = false
+layout_mode = 2
+text = "HANGAR [H]"
+
+[node name="BtnStation" type="Button" parent="HUD/ActionDockPanel/DockRow"]
+visible = false
+layout_mode = 2
+text = "❖ STATION"
+
+[node name="BtnCenter" type="Button" parent="HUD/ActionDockPanel/DockRow"]
+visible = false
+layout_mode = 2
+text = "CENTER [C]"
+
+[node name="BtnBeacon" type="Button" parent="HUD/ActionDockPanel/DockRow"]
+layout_mode = 2
+text = "BEACON [B]"
+
+[node name="BtnLagrange" type="Button" parent="HUD/ActionDockPanel/DockRow"]
+layout_mode = 2
+text = "L-PTS: ALL"
+
+[node name="BtnGalaxy" type="Button" parent="HUD/ActionDockPanel/DockRow"]
+layout_mode = 2
+text = "GALAXY [M]"
+
+[node name="HangarPanel" type="PanelContainer" parent="HUD"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -450.0
+offset_top = -270.0
+offset_right = 450.0
+offset_bottom = 270.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="HUD/HangarPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 14
+
+[node name="VBox" type="VBoxContainer" parent="HUD/HangarPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HangarInfo" type="Label" parent="HUD/HangarPanel/Margin/VBox"]
+layout_mode = 2
+text = "CITADEL CARRIER HANGAR"
+
+[node name="Columns" type="HBoxContainer" parent="HUD/HangarPanel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+
+[node name="FleetCol" type="VBoxContainer" parent="HUD/HangarPanel/Margin/VBox/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="FleetHeader" type="Label" parent="HUD/HangarPanel/Margin/VBox/Columns/FleetCol"]
+layout_mode = 2
+text = "FLEET BAY & FUEL TRANSFER"
+
+[node name="BtnOpenShipBay" type="Button" parent="HUD/HangarPanel/Margin/VBox/Columns/FleetCol"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "▲ LAUNCH SHIP BAY [U]  (1-3)"
+
+[node name="BtnCarrier" type="Button" parent="HUD/HangarPanel/Margin/VBox/Columns/FleetCol"]
+layout_mode = 2
+text = "[4] TAKE CITADEL CARRIER HELM"
+
+[node name="BtnOpenLogistics" type="Button" parent="HUD/HangarPanel/Margin/VBox/Columns/FleetCol"]
+layout_mode = 2
+text = "🚚 AUTOMATED LOGISTICS FLEET"
+
+[node name="FuelRow" type="HBoxContainer" parent="HUD/HangarPanel/Margin/VBox/Columns/FleetCol"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="BtnPumpToShip" type="Button" parent="HUD/HangarPanel/Margin/VBox/Columns/FleetCol/FuelRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "PUMP: CARRIER -> SHIP"
+
+[node name="BtnPumpToCarrier" type="Button" parent="HUD/HangarPanel/Margin/VBox/Columns/FleetCol/FuelRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "PUMP: SHIP -> CARRIER"
+
+[node name="BtnToggleMode" type="Button" parent="HUD/HangarPanel/Margin/VBox/Columns/FleetCol"]
+layout_mode = 2
+text = "MODE: SANDBOX (ALL SHIPS UNLOCKED)"
+
+[node name="BtnClose" type="Button" parent="HUD/HangarPanel/Margin/VBox/Columns/FleetCol"]
+layout_mode = 2
+text = "CLOSE HANGAR [H / ESC]"
+
+[node name="FabCol" type="VBoxContainer" parent="HUD/HangarPanel/Margin/VBox/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="FabHeader" type="Label" parent="HUD/HangarPanel/Margin/VBox/Columns/FabCol"]
+layout_mode = 2
+text = "CARRIER FABRICATOR (ORE UPGRADES)"
+
+[node name="BtnMiningUpgrade" type="Button" parent="HUD/HangarPanel/Margin/VBox/Columns/FabCol"]
+layout_mode = 2
+text = "UPGRADE MINING HEAD"
+
+[node name="BtnScoopUpgrade" type="Button" parent="HUD/HangarPanel/Margin/VBox/Columns/FabCol"]
+layout_mode = 2
+text = "UPGRADE RAMSCOOP"
+
+[node name="BtnHaulerScoop" type="Button" parent="HUD/HangarPanel/Margin/VBox/Columns/FabCol"]
+layout_mode = 2
+text = "MOUNT RAMSCOOP ON HAULER"
+
+[node name="BtnCargoUpgrade" type="Button" parent="HUD/HangarPanel/Margin/VBox/Columns/FabCol"]
+layout_mode = 2
+text = "EXPAND CARGO RACKS"
+
+[node name="BtnWarpUpgrade" type="Button" parent="HUD/HangarPanel/Margin/VBox/Columns/FabCol"]
+layout_mode = 2
+text = "UPGRADE WARP CAPACITOR"
+
+[node name="BtnHullPatch" type="Button" parent="HUD/HangarPanel/Margin/VBox/Columns/FabCol"]
+layout_mode = 2
+text = "HULL REPAIR PLATING"
+
+[node name="BtnBuildHauler" type="Button" parent="HUD/HangarPanel/Margin/VBox/Columns/FabCol"]
+layout_mode = 2
+text = "FABRICATE ATLAS HAULER"
+
+[node name="ShipSelectorPanel" type="PanelContainer" parent="HUD"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -410.0
+offset_top = -238.0
+offset_right = 410.0
+offset_bottom = 238.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="HUD/ShipSelectorPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 14
+
+[node name="VBox" type="VBoxContainer" parent="HUD/ShipSelectorPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HeaderRow" type="HBoxContainer" parent="HUD/ShipSelectorPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TitleLabel" type="Label" parent="HUD/ShipSelectorPanel/Margin/VBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "CITADEL FLIGHT DECK — SELECT SHIP TO UNDOCK"
+
+[node name="BtnCloseSelector" type="Button" parent="HUD/ShipSelectorPanel/Margin/VBox/HeaderRow"]
+layout_mode = 2
+focus_mode = 0
+text = "← BACK [ESC]"
+
+[node name="Scroll" type="ScrollContainer" parent="HUD/ShipSelectorPanel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="ShipCardsGrid" type="GridContainer" parent="HUD/ShipSelectorPanel/Margin/VBox/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 3
+
+[node name="FooterHint" type="Label" parent="HUD/ShipSelectorPanel/Margin/VBox"]
+layout_mode = 2
+text = "CLICK ANY SHIP CARD TO UNDOCK FROM CITADEL FLIGHT DECK  •  HOTKEYS [1-9]  •  NEW HULLS & FIGHTERS AUTO-POPULATE HERE"
+horizontal_alignment = 1
+
+[node name="StationPanel" type="PanelContainer" parent="HUD"]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -560.0
+offset_top = -108.0
+offset_right = 560.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Margin" type="MarginContainer" parent="HUD/StationPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="HUD/StationPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="StationInfo" type="Label" parent="HUD/StationPanel/Margin/VBox"]
+layout_mode = 2
+text = "LAGRANGE ORBITAL STATION"
+
+[node name="OpsRow" type="HFlowContainer" parent="HUD/StationPanel/Margin/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 5
+
+[node name="BtnStnDeposit" type="Button" parent="HUD/StationPanel/Margin/VBox/OpsRow"]
+layout_mode = 2
+focus_mode = 0
+text = "↓ DEPOSIT ORE"
+
+[node name="BtnStnWithdraw" type="Button" parent="HUD/StationPanel/Margin/VBox/OpsRow"]
+layout_mode = 2
+focus_mode = 0
+text = "↑ WITHDRAW ORE"
+
+[node name="BtnStnFuelToShip" type="Button" parent="HUD/StationPanel/Margin/VBox/OpsRow"]
+layout_mode = 2
+focus_mode = 0
+text = "⛽ FUEL → SHIP"
+
+[node name="BtnStnFuelToStn" type="Button" parent="HUD/StationPanel/Margin/VBox/OpsRow"]
+layout_mode = 2
+focus_mode = 0
+text = "⛽ SHIP → STATION"
+
+[node name="BtnStnHangar" type="Button" parent="HUD/StationPanel/Margin/VBox/OpsRow"]
+visible = false
+layout_mode = 2
+focus_mode = 0
+text = "⊞ CITADEL HANGAR [H]"
+
+[node name="BtnStnFab" type="Button" parent="HUD/StationPanel/Margin/VBox/OpsRow"]
+visible = false
+layout_mode = 2
+focus_mode = 0
+text = "⚙ FABRICATOR"
+
+[node name="BtnStnTrade" type="Button" parent="HUD/StationPanel/Margin/VBox/OpsRow"]
+visible = false
+layout_mode = 2
+focus_mode = 0
+text = "¤ TRADE MARKET"
+
+[node name="BtnStnJumpGate" type="Button" parent="HUD/StationPanel/Margin/VBox/OpsRow"]
+visible = false
+layout_mode = 2
+focus_mode = 0
+text = "◈ JUMP GATE"
+
+[node name="BtnStnLogistics" type="Button" parent="HUD/StationPanel/Margin/VBox/OpsRow"]
+layout_mode = 2
+focus_mode = 0
+text = "🚚 LOGISTICS"
+
+[node name="BtnStnBoard" type="Button" parent="HUD/StationPanel/Margin/VBox/OpsRow"]
+layout_mode = 2
+focus_mode = 0
+text = "🚶 BOARD INTERIOR [I]"
+
+[node name="BtnStnBuildMode" type="Button" parent="HUD/StationPanel/Margin/VBox/OpsRow"]
+layout_mode = 2
+focus_mode = 0
+text = "🔨 BUILD MODE [B]"
+
+[node name="BtnStnCenter" type="Button" parent="HUD/StationPanel/Margin/VBox/OpsRow"]
+visible = false
+layout_mode = 2
+focus_mode = 0
+text = "◎ CENTER [C]"
+
+[node name="BtnStnSalvage" type="Button" parent="HUD/StationPanel/Margin/VBox/OpsRow"]
+visible = false
+layout_mode = 2
+focus_mode = 0
+text = "✕ SALVAGE [X]"
+
+[node name="BtnStnUndock" type="Button" parent="HUD/StationPanel/Margin/VBox/OpsRow"]
+layout_mode = 2
+focus_mode = 0
+text = "▲ UNDOCK [F / ESC]"
+
+[node name="ModulesRow" type="VBoxContainer" parent="HUD/StationPanel/Margin/VBox"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="LogisticsPanel" type="PanelContainer" parent="HUD"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -390.0
+offset_top = -235.0
+offset_right = 390.0
+offset_bottom = 235.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="HUD/LogisticsPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 14
+
+[node name="VBox" type="VBoxContainer" parent="HUD/LogisticsPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HeaderRow" type="HBoxContainer" parent="HUD/LogisticsPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TitleLabel" type="Label" parent="HUD/LogisticsPanel/Margin/VBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "AUTOMATED LOGISTICS FLEET — FRAGILE ALLIANCE ROUTES"
+
+[node name="BtnLogPayMode" type="Button" parent="HUD/LogisticsPanel/Margin/VBox/HeaderRow"]
+layout_mode = 2
+focus_mode = 0
+text = "PAY: CREDITS"
+
+[node name="BtnCloseLog" type="Button" parent="HUD/LogisticsPanel/Margin/VBox/HeaderRow"]
+layout_mode = 2
+focus_mode = 0
+text = "← BACK [ESC]"
+
+[node name="LogSummary" type="Label" parent="HUD/LogisticsPanel/Margin/VBox"]
+layout_mode = 2
+text = "Couriers fly visible orbital arcs while you are in this sector and pause cleanly when you leave."
+
+[node name="AssignRow" type="HBoxContainer" parent="HUD/LogisticsPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SourceSelect" type="OptionButton" parent="HUD/LogisticsPanel/Margin/VBox/AssignRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+
+[node name="BtnHireFuel" type="Button" parent="HUD/LogisticsPanel/Margin/VBox/AssignRow"]
+layout_mode = 2
+focus_mode = 0
+text = "+ HIRE FUEL TANKER"
+
+[node name="BtnHireOre" type="Button" parent="HUD/LogisticsPanel/Margin/VBox/AssignRow"]
+layout_mode = 2
+focus_mode = 0
+text = "+ HIRE ORE COURIER"
+
+[node name="RoutesScroll" type="ScrollContainer" parent="HUD/LogisticsPanel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="RoutesList" type="VBoxContainer" parent="HUD/LogisticsPanel/Margin/VBox/RoutesScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="TradePanel" type="PanelContainer" parent="HUD"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -435.0
+offset_top = -242.0
+offset_right = 435.0
+offset_bottom = 242.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="HUD/TradePanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 14
+
+[node name="VBox" type="VBoxContainer" parent="HUD/TradePanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HeaderRow" type="HBoxContainer" parent="HUD/TradePanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TitleLabel" type="Label" parent="HUD/TradePanel/Margin/VBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "¤ ORBITAL TRADE CONCOURSE — COMMODITIES & FRONTIER BLUEPRINTS"
+
+[node name="BtnCloseTrade" type="Button" parent="HUD/TradePanel/Margin/VBox/HeaderRow"]
+layout_mode = 2
+focus_mode = 0
+text = "← BACK [ESC]"
+
+[node name="TradeSummary" type="Label" parent="HUD/TradePanel/Margin/VBox"]
+layout_mode = 2
+text = "CREDITS: 0 Cr  •  FRONTIER MARKET"
+
+[node name="Columns" type="HBoxContainer" parent="HUD/TradePanel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 14
+
+[node name="MarketCol" type="VBoxContainer" parent="HUD/TradePanel/Margin/VBox/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="MarketHeader" type="Label" parent="HUD/TradePanel/Margin/VBox/Columns/MarketCol"]
+layout_mode = 2
+text = "COMMODITY EXCHANGE (SELL ORE / BUY SUPPLIES)"
+
+[node name="MarketScroll" type="ScrollContainer" parent="HUD/TradePanel/Margin/VBox/Columns/MarketCol"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="MarketRows" type="VBoxContainer" parent="HUD/TradePanel/Margin/VBox/Columns/MarketCol/MarketScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="BpCol" type="VBoxContainer" parent="HUD/TradePanel/Margin/VBox/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="BpHeader" type="Label" parent="HUD/TradePanel/Margin/VBox/Columns/BpCol"]
+layout_mode = 2
+text = "EXOTIC FRONTIER BLUEPRINTS (BUY OR SALVAGE DEEP SPACE)"
+
+[node name="BpScroll" type="ScrollContainer" parent="HUD/TradePanel/Margin/VBox/Columns/BpCol"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="BpList" type="VBoxContainer" parent="HUD/TradePanel/Margin/VBox/Columns/BpCol/BpScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+

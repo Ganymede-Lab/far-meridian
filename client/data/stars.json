@@ -1,0 +1,46 @@
+{
+  "_seed_note": "Frozen order for existing entries — append new entries only so existing seeded star names and radii never shift.",
+  "prefixes": [
+    "Aethel", "Boreal", "Cygnus", "Draco", "Eos", "Fornax", "Gany", "Helios",
+    "Icarus", "Juno", "Kepler", "Lyra", "Mira", "Nereid", "Ophi", "Persei",
+    "Quasar", "Rigel", "Sable", "Talos", "Umbra", "Vela", "Wyrm", "Xenos", "Ymir", "Zephyr"
+  ],
+  "suffixes": [
+    "Prime", "Reach", "Drift", "Gate", "Haven", "Vex", "Point", "Halo",
+    "Cross", "Deep", "Forge", "Spire", "Rim", "Veil", "Pulse", "Wake"
+  ],
+  "star_types": [
+    {
+      "class": "G",
+      "label": "Yellow Dwarf",
+      "color": [1.0, 0.88, 0.52],
+      "glow": [1.0, 0.72, 0.25],
+      "mass": 165000.0,
+      "radius": 250.0
+    },
+    {
+      "class": "K",
+      "label": "Orange Dwarf",
+      "color": [1.0, 0.64, 0.34],
+      "glow": [0.95, 0.42, 0.16],
+      "mass": 140000.0,
+      "radius": 220.0
+    },
+    {
+      "class": "A",
+      "label": "Blue-White Star",
+      "color": [0.72, 0.88, 1.0],
+      "glow": [0.36, 0.64, 1.0],
+      "mass": 225000.0,
+      "radius": 300.0
+    },
+    {
+      "class": "M",
+      "label": "Red Dwarf",
+      "color": [1.0, 0.42, 0.34],
+      "glow": [0.86, 0.20, 0.16],
+      "mass": 115000.0,
+      "radius": 195.0
+    }
+  ]
+}

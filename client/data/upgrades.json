@@ -1,0 +1,114 @@
+{
+  "ramscoop_tiers": {
+    "0": {
+      "name": "None",
+      "gas_rate": 0.0,
+      "outer_star_rate": 0.0,
+      "inner_star_rate": 0.0,
+      "heat_mult": 1.5,
+      "desc": "No Ramscoop installed."
+    },
+    "1": {
+      "name": "T1 Atmospheric Intake",
+      "gas_rate": 34.0,
+      "outer_star_rate": 16.0,
+      "inner_star_rate": 0.0,
+      "heat_mult": 0.9,
+      "desc": "Safe Gas Giant scooping; high heat on outer star corona."
+    },
+    "2": {
+      "name": "T2 Shielded Plasma Scoop",
+      "gas_rate": 54.0,
+      "outer_star_rate": 46.0,
+      "inner_star_rate": 22.0,
+      "heat_mult": 0.58,
+      "desc": "Fast Gas Giant & safe Outer Star Corona skimming."
+    },
+    "3": {
+      "name": "T3 Deep-Corona Collector",
+      "gas_rate": 76.0,
+      "outer_star_rate": 70.0,
+      "inner_star_rate": 92.0,
+      "heat_mult": 0.35,
+      "desc": "Dives deep into inner Star Coronas for rapid Tanker refills."
+    }
+  },
+  "mining_head_tiers": {
+    "0": { "name": "None", "max_density": 0, "power_mult": 0.0 },
+    "1": { "name": "T1 Starter Cutter", "max_density": 1, "power_mult": 1.0 },
+    "2": { "name": "T2 Heavy Bore Head", "max_density": 2, "power_mult": 1.35 },
+    "3": { "name": "T3 Deep-Core Plasma Lance", "max_density": 3, "power_mult": 1.75 }
+  },
+  "fabricator_recipes": {
+    "mining_head_2": {
+      "name": "Mining Head T2 (Heavy Bore)",
+      "cost_iron": 16,
+      "cost_titanium": 4,
+      "cost_crystal": 0,
+      "desc": "Cracks Class II Dense Titanium asteroids"
+    },
+    "mining_head_3": {
+      "name": "Mining Head T3 (Plasma Lance)",
+      "cost_iron": 26,
+      "cost_titanium": 14,
+      "cost_crystal": 4,
+      "desc": "Cracks Class III Warp-Crystal Monoliths"
+    },
+    "ramscoop_hauler": {
+      "name": "Mount Ramscoop on Atlas Hauler",
+      "cost_iron": 14,
+      "cost_titanium": 6,
+      "cost_crystal": 2,
+      "desc": "Turns Atlas Hauler into a Gas/Solar Fuel Tanker"
+    },
+    "ramscoop_2": {
+      "name": "Ramscoop T2 (Shielded Plasma)",
+      "cost_iron": 18,
+      "cost_titanium": 8,
+      "cost_crystal": 2,
+      "desc": "Unlocks cool Outer Star Corona scooping"
+    },
+    "ramscoop_3": {
+      "name": "Ramscoop T3 (Deep-Corona)",
+      "cost_iron": 30,
+      "cost_titanium": 16,
+      "cost_crystal": 6,
+      "desc": "Unlocks blazing Inner Star Corona harvesting"
+    },
+    "cargo_rack": {
+      "name": "Expanded Cargo Racks (+35%)",
+      "cost_iron": 16,
+      "cost_titanium": 6,
+      "cost_crystal": 0,
+      "desc": "Increases Explorer, Miner & Hauler hold (max Lv.3)"
+    },
+    "warp_capacitor": {
+      "name": "Warp Capacitor (+25% Blink)",
+      "cost_iron": 12,
+      "cost_titanium": 8,
+      "cost_crystal": 3,
+      "desc": "Longer Blink-Warp reach & faster charge (max Lv.3)"
+    },
+    "hull_patch": {
+      "name": "Hull Repair Plating",
+      "cost_iron": 6,
+      "cost_titanium": 0,
+      "cost_crystal": 0,
+      "desc": "Repairs +60 Ship Hull & +120 Carrier Hull"
+    },
+    "unlock_hauler": {
+      "name": "Fabricate Atlas Bulk Hauler",
+      "cost_iron": 24,
+      "cost_titanium": 10,
+      "cost_crystal": 2,
+      "desc": "Unlocks Atlas Hauler in Progression Mode"
+    },
+    "unlock_interceptor": {
+      "name": "Fabricate Viper Interceptor",
+      "cost_iron": 20,
+      "cost_titanium": 14,
+      "cost_crystal": 4,
+      "desc": "Unlocks Viper Strike Fighter (+35% Weapons & Point-Defense)"
+    }
+  }
+}
