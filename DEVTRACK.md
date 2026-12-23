@@ -319,3 +319,4 @@
     - Verified all 5 live scenes × 3 full loops (`0` script errors, `0` orphan nodes, exact `18 -> 18 -> 18` node count, exact `2201 -> 2201 -> 2201` object count, flat `91.30 MB` plateau, `0` leftover Time-Warp refs).
     - `planet_surface.gd`: Fixed Outpost Terminal `(10, 9)` hijacking `[E]` interact over the center of Ship Landing Pad `(11, 9)` (terminal now yields when closer to pad).
     - `synth_audio.gd`: Added headless guard on `_process()`/`play()` + `_exit_tree()` player/stream cleanup (**0 ObjectDB leak warnings** at exit!).
+  - **GitHub & Workflow Setup (`https://github.com/Ganymede-Lab/far-meridian`):** Added `.gitignore`, `.gitattributes`, and [GIT_WORKFLOW.md](GIT_WORKFLOW.md) (branch/commit/tag naming table + Golden-Hour zone-first workflow); pushed clean 271-file baseline to `origin/main` and tagged **`v0.10.0-baseline`**.
